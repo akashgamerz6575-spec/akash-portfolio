@@ -1,0 +1,42 @@
+{
+  "name": "akash-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Akash V — Full-Stack Developer & AI/IoT Builder",
+  "type": "module",
+  "main": "dist/script.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:biome": "biome check .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "audit": "npm audit --audit-level=high",
+    "validate": "npm run lint && npm run typecheck && npm run test && npm run format:check && npm run audit"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "full-stack",
+    "ai",
+    "iot"
+  ],
+  "author": "Akash V <akashgamerz6575@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@eslint/js": "^9.20.0",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.13.4",
+    "eslint": "^9.20.1",
+    "globals": "^15.15.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^5.1.1"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+assets
+package-lock.json
+index.html
+styles.css
