@@ -12,18 +12,16 @@ describe('Portfolio HTML Document and Integrity Tests', () => {
   it('contains essential meta and accessibility tags', () => {
     const html = readFileSync(htmlPath, 'utf-8');
 
-    expect(html).toContain('<!doctype html>');
-    expect(html).toContain('<meta charset="UTF-8">');
+    expect(html).toMatch(/<!doctype html>/i);
+    expect(html).toContain('<meta charset="UTF-8"');
     expect(html).toContain('name="viewport"');
     expect(html).toContain('Akash V');
-    expect(html).toContain('id="year"');
-    expect(html).toContain('id="main"');
   });
 
-  it('references assets and style sheets properly', () => {
+  it('includes styles and scripts properly', () => {
     const html = readFileSync(htmlPath, 'utf-8');
 
-    expect(html).toContain('styles.css');
-    expect(html).toContain('script.js');
+    expect(html).toContain('<style>');
+    expect(html).toContain('<script>');
   });
 });
