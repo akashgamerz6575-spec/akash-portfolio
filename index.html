@@ -1,142 +1,3050 @@
-﻿<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111310">
-<title>Akash V — Full-Stack Developer & AI/IoT Builder</title>
-<meta name="description" content="Akash V is a CSE-AIML engineering student in Bengaluru building full-stack web applications, AI experiences, and connected hardware. Explore his projects and skills.">
-<meta property="og:title" content="Akash V — Developer & AI/IoT Builder"><meta property="og:description" content="Full-stack web. Applied AI. Connected hardware. Explore the engineering portfolio of Akash V."><meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c5f866'/%3E%3Cpath d='M7 24 14 8h4l7 16h-5l-2-5h-5l-2 5zm8-9h2l-1-3z' fill='%23111310'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=2">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash V — Developer. Builder. Engineering Student.</title>
+  <meta name="description" content="Akash V — Full-stack web developer & AI/IoT builder in Bengaluru. Creator of Unstuck (Meet Nori), 3D ULPIN, TruthGuard AI, and AgriVision Pro." />
+  <meta name="theme-color" content="#070913" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akashgamerz6575-spec.github.io/akash-portfolio/" />
+  <meta property="og:title" content="Akash V — From an idea. To something real." />
+  <meta property="og:description" content="Full-stack web developer & AI/IoT builder in Bengaluru connecting software, intelligence, and hardware." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Akash V — Developer & AI/IoT Builder" />
+  <meta name="twitter:description" content="From an idea. To something real. Full-stack, AI, and IoT systems built in Bengaluru." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23070913'/%3E%3Crect x='3' y='3' width='42' height='42' rx='10' stroke='white' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Cpath d='M12 34L20.5 13L29 34' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22.5 19L29.5 34L36.5 13' stroke='%2322D3EE' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='15.5' y1='26.5' x2='24.2' y2='26.5' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Petrona:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Petrona', 'Georgia', 'serif'],
+            sans: ['Petrona', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #070913;
+      --ink: #F8FAFC;
+      --ink-body: rgba(241, 245, 249, 0.78);
+      --ink-muted: rgba(203, 213, 225, 0.54);
+      --accent-a: #22D3EE;
+      --accent-b: #8B5CF6;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --hairline-strong: rgba(255, 255, 255, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink-body);
+      font-family: 'Petrona', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ONE unified full-viewport Three.js living world */
+    #world-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Subtle atmospheric vignette so text always reads like print on silk */
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 45%, rgba(7, 9, 19, 0.58) 0%, rgba(7, 9, 19, 0.18) 52%, rgba(7, 9, 19, 0.65) 100%);
+    }
+
+    .content-root {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Top floating minimalist header (blends cleanly, zero heavy sidebar box) */
+    .top-nav-shell {
+      background: rgba(7, 9, 19, 0.42);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Dynamic gradient ink synced to current scroll chapter */
+    .chapter-gradient-text {
+      background: linear-gradient(100deg, var(--accent-a) 0%, #FFFFFF 52%, var(--accent-b) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Ultra-clean open glass card — blends softly without hard sticker borders */
+    .blend-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .blend-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+    }
+
+    /* Pill primary CTA */
+    .btn-luminous {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(110deg, var(--accent-a), var(--accent-b));
+      color: #05070E;
+      font-family: 'Petrona', serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-luminous:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 36px -10px var(--accent-a);
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--accent-a);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Standout Disturb Surface CTA — luminous gradient rim + living pulse ring */
+    .btn-disturb {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background:
+        linear-gradient(rgba(10, 13, 26, 0.88), rgba(10, 13, 26, 0.88)) padding-box,
+        linear-gradient(110deg, var(--accent-a), #FF3CAC, var(--accent-b)) border-box;
+      border: 1.5px solid transparent;
+      box-shadow: 0 0 28px -8px var(--accent-a), inset 0 0 18px -10px var(--accent-b);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-disturb:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 38px -4px var(--accent-a), 0 0 24px -8px #FF3CAC;
+    }
+
+    .btn-disturb.is-running {
+      box-shadow: 0 0 46px -2px #FF3CAC, inset 0 0 24px -6px var(--accent-a);
+    }
+
+    @keyframes orbitPing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .disturb-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-a);
+      animation: orbitPing 2.2s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Project row hover interaction */
+    .project-row {
+      border-top: 1px solid var(--hairline);
+      transition: background 0.35s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .project-row:hover,
+    .project-row.is-active {
+      border-top-color: var(--accent-a);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, transparent 90%);
+      padding-left: 14px;
+    }
+
+    .nori-tab-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      padding: 8px 14px;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-muted);
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nori-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--accent-a);
+    }
+
+    /* Crystal-Clear Living 3D Cinema Title Frame (Zero Muddy Blur) */
+    #intro-slate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      background: radial-gradient(circle at 50% 48%, rgba(7, 9, 19, 0.14) 0%, rgba(7, 9, 19, 0.56) 78%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .slate-cursor-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.12), transparent 65%);
+      transition: opacity 0.4s ease;
+    }
+
+    .slate-play-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .slate-play-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1px dashed rgba(34, 211, 238, 0.38);
+      animation: slowSpin 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .slate-play-circle {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.18), rgba(10, 14, 30, 0.65));
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      box-shadow: 0 0 36px -10px rgba(34, 211, 238, 0.45), inset 0 0 20px -8px rgba(139, 92, 246, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .slate-play-circle:hover {
+      transform: scale(1.1);
+      border-color: var(--accent-a);
+      box-shadow: 0 0 54px -6px rgba(34, 211, 238, 0.78), 0 0 28px -8px rgba(139, 92, 246, 0.65);
+    }
+
+    #intro-slate.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-film-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12vh;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #intro-film-hud.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #intro-caption {
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-skip-live {
+      pointer-events: auto;
+    }
+
+    /* Hide site chrome cleanly during 10s film, then fade in smoothly at Act IV (8.2s -> 10.0s) */
+    body.intro-playing header,
+    body.intro-playing .content-root,
+    body.gate-locked header,
+    body.gate-locked .content-root {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    header,
+    .content-root {
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.gate-locked,
+    body.intro-playing,
+    body.cinema-bigbang {
+      overflow: hidden;
+    }
+
+    body.cinema-bigbang header,
+    body.cinema-bigbang .content-root {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: #03040A;
+      z-index: 82;
+      pointer-events: none;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cinema-bar-top { top: 0; transform: translateY(-100%); }
+    .cinema-bar-bottom { bottom: 0; transform: translateY(100%); }
+    body.cinema-bigbang .cinema-bar-top,
+    body.cinema-bigbang .cinema-bar-bottom,
+    body.intro-playing .cinema-bar-top,
+    body.intro-playing .cinema-bar-bottom { transform: translateY(0); }
+
+    #bigbang-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 13px;
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    body.cinema-bigbang #bigbang-hud { opacity: 1; }
+
+    /* Top ultra-thin chromatic scroll line */
+    #scroll-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      transition: width 0.08s linear;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #070913; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+  </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header wrap"><a href="#" class="wordmark" aria-label="Akash V home">av<span>✳</span></a><nav aria-label="Main navigation"><a href="#work">Work <span>07</span></a><a href="#about">About</a><a href="#skills">Toolkit</a></nav><a class="header-link" href="#profile">Let's connect <span aria-hidden="true">↗</span></a></header>
-<main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="eyebrow"><span>DEVELOPER. BUILDER. ENGINEERING STUDENT.</span><span class="location">BENGALURU, INDIA <span aria-hidden="true">↗</span></span></div>
-<h1 id="hero-title">Akash <span>V.</span><span class="name-period" aria-hidden="true">*</span></h1>
-<div class="hero-bottom"><h2>From an idea.<br>To something <em>real.</em></h2><div class="intro"><p>Full-stack web developer & AI/IoT builder.<br>I connect software, intelligence, and hardware to build things people can use.</p><a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a></div></div>
-<div class="hero-foot"><span>CSE · ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</span><span>1ST PLACE · PROMPT WARS 2026</span></div>
-</section>
-<section id="work" class="work wrap" aria-labelledby="work-title">
-<div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Built with purpose.</h2></div><p>From hackathon ideas<br>to real-world applications.</p></div>
+<body class="gate-locked">
+  <!-- Living 3D Editorial Cinema Title Frame -->
+  <div id="intro-slate" role="dialog" aria-modal="true" aria-label="Play 10-second opening sequence">
+    <div class="slate-cursor-glow" aria-hidden="true"></div>
 
-<!-- ═══════════════  UNSTUCK — FLAGSHIP CASE STUDY  ═══════════════ -->
-<article id="unstuck" class="unstuck-case-study">
-  <div class="case-hero">
-    <div class="case-hero-content">
-      <div class="case-hero-meta">
-        <span class="eyebrow">FLAGSHIP PROJECT · AI DESKTOP COACHING</span>
-        <span class="case-badge">✦ RELEASED v1.0.0</span>
+    <!-- Top Architectural Rail -->
+    <div class="relative z-10 flex items-center justify-between gap-4 pb-5 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="white" stroke-opacity="0.28" stroke-width="1.3" />
+          <path d="M12 34L20.5 13L29 34" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22.5 19L29.5 34L36.5 13" stroke="var(--accent-a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="15.5" y1="26.5" x2="24.2" y2="26.5" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="font-mono text-[11px] tracking-[0.24em] uppercase text-white/90">AKASH V</span>
       </div>
-      <h3>Unstuck — Meet Nori</h3>
-      <p class="case-tagline">Your screen. One clear next move.</p>
-      <p class="case-description">Nori is an AI desktop coach that helps people move through unfamiliar software one step at a time. It observes the screen when asked, explains the next action in plain language, and leaves control entirely with the user.</p>
-      <div class="tags"><span>Electron</span><span>TypeScript</span><span>Google Gemini API</span><span>Tesseract OCR</span><span>Windows DPAPI</span></div>
-      <div class="case-ctas">
-        <a class="button" href="https://github.com/akashgamerz6575-spec/Unstuck/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download for Windows <span aria-hidden="true">↗</span></a>
-        <a class="case-link" href="https://github.com/akashgamerz6575-spec/Unstuck" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="flex items-center gap-6 font-mono text-[11px] tracking-[0.2em] uppercase">
+        <span class="hidden sm:inline text-slate-400">BENGALURU · 12.97° N</span>
+        <button id="skip-slate-btn" type="button" class="text-slate-300 hover:text-white transition cursor-pointer">
+          Skip intro →
+        </button>
       </div>
     </div>
-    <div class="case-hero-visual">
-      <img src="assets/unstuck-hero.jpg?v=4" alt="Unstuck desktop launch dashboard featuring the approved Nori robot mascot and LibreOffice Calc task configuration" loading="lazy">
+
+    <!-- Center Title & Concentric Orbital Play Trigger -->
+    <div class="relative z-10 my-auto flex flex-col items-center text-center max-w-2xl mx-auto space-y-7 py-8">
+      <div class="space-y-3">
+        <div class="font-mono text-[11px] tracking-[0.34em] uppercase" style="color: var(--accent-a);">OPENING SEQUENCE · 00:10</div>
+        <h2 class="font-serif font-medium text-6xl sm:text-8xl lg:text-[6.2rem] tracking-[-0.03em] leading-[0.94] text-white drop-shadow-2xl">Akash V</h2>
+        <p class="font-serif italic text-2xl sm:text-3xl chapter-gradient-text tracking-[-0.01em]">
+          From an idea. To something real.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-3.5 pt-2">
+        <div class="slate-play-wrap">
+          <div class="slate-play-orbit" aria-hidden="true"></div>
+          <button id="play-intro-btn" type="button" class="slate-play-circle group" aria-label="Play 10-second opening sequence">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 translate-x-0.5 transition-transform duration-300 group-hover:scale-110" fill="currentColor" aria-hidden="true">
+              <polygon points="6,4 20,12 6,20" />
+            </svg>
+          </button>
+        </div>
+        <span class="font-mono text-[10px] tracking-[0.28em] uppercase text-white/80">PLAY FILM · SOUND ON</span>
+      </div>
+    </div>
+
+    <!-- Bottom Architectural Rail -->
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/10 font-mono text-[11px] tracking-[0.2em] uppercase text-slate-400">
+      <span>FULL-STACK · AI · IOT</span>
+      <span class="hidden sm:inline text-slate-300/70">PRESS ENTER TO PLAY</span>
+      <span>PORTFOLIO 2026</span>
     </div>
   </div>
 
-  <div class="case-narrative">
-    <div class="case-section">
-      <p class="eyebrow">THE PROBLEM</p>
-      <h4>Beginners don't need automation.<br>They need someone beside them.</h4>
-      <p>Most software help is either a passive wall of documentation or full automation that removes agency. Neither teaches. Beginners get stuck on a single unfamiliar button and give up — not because the task is hard, but because no one is there to say <em>"click that one, right there."</em></p>
+  <!-- 10-Second One-Shot Film Typography & Precision Timecode Overlay -->
+  <div id="intro-film-hud" aria-live="polite">
+    <div class="fixed top-3.5 inset-x-0 px-6 sm:px-12 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-slate-400 z-85">
+      <span id="intro-act-label" style="color: var(--accent-a);">ACT I · ORIGIN</span>
+      <span id="intro-timecode" class="text-white/75">00:00.0 / 00:10.0</span>
     </div>
-    <div class="case-section">
-      <p class="eyebrow">THE APPROACH</p>
-      <h4>Observe on demand.<br>Guide one step at a time.</h4>
-      <p>Unstuck captures the screen only when the user asks. The Gemini multimodal model reads the visible application state, and Nori translates that into a single, clear next action. A local Tesseract OCR engine grounds the response to real on-screen controls, drawing pass-through bounding-box highlights the user can click straight through. Each step is verified before advancing — no false progress, no guessing.</p>
-    </div>
-  </div>
 
-  <div class="case-architecture">
-    <p class="eyebrow">ENGINEERING</p>
-    <h4>Three-process Electron architecture with zero-leak security</h4>
-    <div class="case-arch-grid">
-      <div class="case-arch-image">
-        <img src="assets/unstuck-architecture.jpg" alt="Unstuck three-process architecture diagram: Main Process with DPAPI vault and OCR engine, Coach Renderer with step guidance and TTS, Overlay Renderer with pass-through click highlights" loading="lazy">
-      </div>
-      <div class="case-arch-details">
-        <div class="arch-item">
-          <strong>Main Process</strong>
-          <p>Orchestrates screen capture, runs the Tesseract OCR engine worker, manages the Gemini API client, and guards credentials with Windows DPAPI encryption. The raw API key never crosses IPC boundaries.</p>
-        </div>
-        <div class="arch-item">
-          <strong>Coach Renderer</strong>
-          <p>Sandboxed context-isolated window displaying step-by-step guidance, progress tracking, and accessible text-to-speech via the Web Speech API.</p>
-        </div>
-        <div class="arch-item">
-          <strong>Overlay Renderer</strong>
-          <p>Transparent click-through window rendering high-contrast bounding boxes over verified on-screen controls. Mouse events pass straight through to the target application.</p>
-        </div>
-        <div class="arch-item">
-          <strong>BYOK Privacy Model</strong>
-          <p>Bring Your Own Key. The user's Gemini API key is encrypted at rest with Windows DPAPI, never stored in plaintext, never logged, and never sent anywhere other than Google's official API endpoint.</p>
-        </div>
+    <div class="text-center px-6 max-w-2xl space-y-4 mb-4">
+      <div id="intro-caption" class="font-serif italic text-2xl sm:text-4xl text-white/95 tracking-[-0.015em] opacity-0 translate-y-2 drop-shadow-lg"></div>
+      <div class="w-48 h-[1.5px] mx-auto bg-white/15 overflow-hidden rounded-full">
+        <div id="intro-timeline-bar" class="h-full w-0" style="background: linear-gradient(90deg, var(--accent-a), var(--accent-b));"></div>
       </div>
     </div>
+
+    <button id="intro-skip-live" type="button" class="fixed bottom-3 right-8 z-85 font-mono text-[11px] tracking-[0.18em] uppercase text-slate-300 hover:text-white transition cursor-pointer">
+      Skip →
+    </button>
   </div>
 
-  <div class="case-boundaries">
-    <p class="eyebrow">HONEST BOUNDARIES</p>
-    <div class="boundaries-grid">
-      <div class="boundary-item">
-        <span class="boundary-icon" aria-hidden="true">✓</span>
+  <!-- Full-Screen Cinema Letterbox & Powers-of-Ten Scale Readout (Big Bang Mode) -->
+  <div class="cinema-bar cinema-bar-top" aria-hidden="true"></div>
+  <div class="cinema-bar cinema-bar-bottom" aria-hidden="true"></div>
+  <div id="bigbang-hud" aria-live="polite">
+    <span id="bb-scale-label" class="font-mono text-[11px] tracking-[0.22em] uppercase text-cyan-300/90">10⁰ m · BINARY IN-FALL</span>
+    <span id="bb-phase-label" class="font-mono text-[11px] tracking-[0.22em] uppercase text-white/75">GRAVITATIONAL COLLAPSE</span>
+  </div>
+
+  <!-- Unified Single-Scene Three.js Living World -->
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-line" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 blend-card px-4 py-3 rounded-full flex items-center gap-2.5 shadow-2xl">
+    <i data-lucide="check" class="w-4 h-4 shrink-0" style="color: var(--accent-a);"></i>
+    <span id="toast-msg" class="font-mono text-xs text-white">Copied</span>
+  </div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto top-nav-shell rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <!-- Unique Interlocking AV Monogram (No Full Stop) -->
+      <a href="#intro" class="flex items-center gap-3 group" aria-label="Akash V Home">
+        <svg viewBox="0 0 48 48" class="w-8 h-8 transition-transform duration-300 group-hover:scale-105" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="white" stroke-opacity="0.22" stroke-width="1.3" />
+          <path d="M12 34L20.5 13L29 34" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22.5 19L29.5 34L36.5 13" stroke="var(--accent-a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="15.5" y1="26.5" x2="24.2" y2="26.5" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="font-serif font-semibold text-base tracking-tight text-white">Akash V</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Primary Navigation">
+        <a href="#work" data-nav="work" class="top-nav-link text-slate-300 hover:text-white transition">Work</a>
+        <a href="#about" data-nav="about" class="top-nav-link text-slate-300 hover:text-white transition">About</a>
+        <a href="#experience" data-nav="experience" class="top-nav-link text-slate-300 hover:text-white transition">Experience</a>
+        <a href="#toolkit" data-nav="toolkit" class="top-nav-link text-slate-300 hover:text-white transition">Toolkit</a>
+        <a href="#connect" data-nav="connect" class="top-nav-link text-slate-300 hover:text-white transition">Connect</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="sound-toggle-btn" type="button" title="Toggle Collision Audio" aria-label="Toggle Sound" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <a href="https://github.com/akashgamerz6575-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/akash-v-aiml/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden p-2 rounded-full text-white hover:bg-white/10 transition">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav-drawer" class="md:hidden fixed inset-0 z-50 hidden flex-col items-center justify-center gap-7" style="background: rgba(7, 9, 19, 0.96); backdrop-filter: blur(24px);">
+    <button id="mobile-menu-close" type="button" aria-label="Close Menu" class="absolute top-5 right-6 p-2.5 rounded-full border border-white/15 text-white">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <a href="#work" class="mobile-nav-link font-serif text-3xl text-white">Selected Work</a>
+    <a href="#about" class="mobile-nav-link font-serif text-3xl text-white">About</a>
+    <a href="#experience" class="mobile-nav-link font-serif text-3xl text-white">Experience</a>
+    <a href="#toolkit" class="mobile-nav-link font-serif text-3xl text-white">Toolkit</a>
+    <a href="#connect" class="mobile-nav-link font-serif text-3xl text-white">Connect</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="content-root">
+    <!-- =====================================================================
+         HERO (Clean Open Space Letting the Unified 3D World Shine)
+         ===================================================================== -->
+    <section id="intro" class="min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-28 pb-10 max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.18em] uppercase" style="color: var(--ink-muted);">
+        <span>DEVELOPER. BUILDER. ENGINEERING STUDENT.</span>
+        <span>BENGALURU, INDIA ↗</span>
+      </div>
+
+      <div class="max-w-2xl my-auto py-14 space-y-6">
+        <h1 class="font-serif font-medium text-6xl sm:text-8xl lg:text-[6.6rem] leading-[0.95] tracking-[-0.03em] text-white">
+          Akash V
+        </h1>
+
+        <p class="chapter-gradient-text font-serif italic text-3xl sm:text-5xl leading-[1.12] tracking-[-0.015em]">
+          From an idea. To something real.
+        </p>
+
+        <p class="text-lg sm:text-xl leading-relaxed max-w-xl" style="color: var(--ink-body);">
+          Full-stack web developer & AI/IoT builder. I connect software, intelligence, and hardware to build things people can use.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#work" class="btn-luminous">
+            <span>Explore my work</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <button id="pulse-world-btn" type="button" class="btn-disturb">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="disturb-ping"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background: var(--accent-a);"></span>
+            </span>
+            <span id="disturb-btn-label">Disturb Surface</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-6 border-t font-mono text-[11px] tracking-[0.16em] uppercase" style="border-color: var(--hairline); color: var(--ink-muted);">
+        <span>CSE · ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</span>
+        <span class="text-white/90">1ST PLACE · PROMPT WARS 2026</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         01 / SELECTED WORK (Flagship Unstuck + Seamless Interactive Index)
+         ===================================================================== -->
+    <section id="work" class="px-6 sm:px-10 py-28 max-w-6xl mx-auto">
+      <div class="reveal mb-16">
+        <div class="font-mono text-xs tracking-[0.18em] uppercase mb-3" style="color: var(--accent-a);">01 / SELECTED WORK</div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 class="font-serif font-medium text-4xl sm:text-6xl tracking-[-0.025em] text-white">
+            Built with purpose.
+          </h2>
+          <p class="text-base sm:text-lg max-w-md" style="color: var(--ink-muted);">
+            From hackathon ideas to real-world applications.
+          </p>
+        </div>
+      </div>
+
+      <!-- FLAGSHIP 01: UNSTUCK — MEET NORI -->
+      <article class="reveal blend-card rounded-3xl p-7 sm:p-11 mb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.15em] uppercase">
+              <span style="color: var(--accent-a);">01 · FLAGSHIP PROJECT</span>
+              <span style="color: var(--ink-muted);">·</span>
+              <span style="color: var(--ink-muted);">AI DESKTOP COACHING · RELEASED v1.0.0</span>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-medium text-4xl sm:text-5xl tracking-[-0.02em] text-white">
+                Unstuck — <span class="italic chapter-gradient-text">Meet Nori</span>
+              </h3>
+              <p class="font-serif italic text-xl mt-2 text-slate-300">
+                Your screen. One clear next move.
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-body);">
+              Nori is an AI desktop coach that helps people move through unfamiliar software one step at a time. It observes the screen when asked, explains the next action in plain language, and leaves control entirely with the user.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Electron</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">TypeScript</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Google Gemini API</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Tesseract OCR</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Windows DPAPI</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-3">
+              <a href="https://github.com/akashgamerz6575-spec/Unstuck/releases" target="_blank" rel="noopener noreferrer" class="btn-luminous">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download for Windows ↗</span>
+              </a>
+              <a href="https://github.com/akashgamerz6575-spec/Unstuck" target="_blank" rel="noopener noreferrer" class="btn-subtle">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>View source on GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Architecture Dossier Tabs -->
+          <div class="lg:col-span-5 rounded-2xl bg-black/25 border border-white/10 p-6 space-y-4">
+            <div class="flex flex-wrap border-b border-white/10" role="tablist" aria-label="Unstuck Architecture Tabs">
+              <button type="button" data-nori-tab="approach" class="nori-tab-btn is-active">Approach</button>
+              <button type="button" data-nori-tab="architecture" class="nori-tab-btn">Architecture</button>
+              <button type="button" data-nori-tab="boundaries" class="nori-tab-btn">Boundaries</button>
+            </div>
+            <div id="nori-tab-content" class="text-sm sm:text-base leading-relaxed min-h-[190px]" style="color: var(--ink-body);"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECTS 02 – 07: Interactive Editorial Index + Synchronized 3D Mood Shift -->
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div id="project-index" class="lg:col-span-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="lg:col-span-6 lg:sticky lg:top-28">
+          <div id="project-detail-card" class="blend-card rounded-3xl p-7 sm:p-9 space-y-5">
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.15em] uppercase">
+              <span id="pd-meta" style="color: var(--accent-a);">SPATIAL SYSTEMS · SMART INDIA HACKATHON</span>
+              <span id="pd-num" class="text-white/40">02 / 07</span>
+            </div>
+
+            <div>
+              <h3 id="pd-title" class="font-serif font-medium text-3xl sm:text-4xl text-white tracking-[-0.02em]">A new dimension to land records.</h3>
+              <div id="pd-sub" class="font-serif italic text-lg mt-1 text-slate-300">3D ULPIN & Volumetric Cadastral System</div>
+            </div>
+
+            <p id="pd-desc" class="text-base leading-relaxed" style="color: var(--ink-body);"></p>
+            <p id="pd-inside" class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-muted);"></p>
+
+            <div id="pd-tags" class="flex flex-wrap gap-2 pt-1"></div>
+
+            <div id="pd-links" class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02 / A LITTLE ABOUT ME + ACADEMIC SNAPSHOT
+         ===================================================================== -->
+    <section id="about" class="reveal px-6 sm:px-10 py-28 max-w-6xl mx-auto border-t" style="border-color: var(--hairline);">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="font-mono text-xs tracking-[0.18em] uppercase" style="color: var(--accent-a);">02 / A LITTLE ABOUT ME</div>
+          <h2 class="font-serif font-medium text-4xl sm:text-6xl tracking-[-0.025em] leading-[1.06] text-white">
+            Curiosity is the start.<br /><span class="italic chapter-gradient-text">Building is the point.</span>
+          </h2>
+          <p class="text-lg sm:text-xl leading-relaxed" style="color: var(--ink-body);">
+            I'm Akash, an engineering student in Bengaluru working across full-stack development, artificial intelligence, and IoT. My projects range from media verification and agricultural intelligence to spatial mapping and voice-controlled hardware. I've also completed a full-stack development internship at CodeAlpha.
+          </p>
+          <p class="text-lg leading-relaxed" style="color: var(--ink-muted);">
+            I'm interested in the places these disciplines meet—and what I can build when they do.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="blend-card rounded-3xl p-7 sm:p-8 space-y-4">
+            <div class="font-mono text-[10px] tracking-[0.18em] uppercase" style="color: var(--accent-a);">ACADEMIC SNAPSHOT</div>
+            <div class="flex items-baseline gap-3">
+              <span class="font-serif font-medium text-6xl text-white tracking-tight">9.75</span>
+              <span class="font-mono text-sm uppercase tracking-widest" style="color: var(--accent-a);">SGPA</span>
+            </div>
+            <div class="pt-3 border-t border-white/10 space-y-1">
+              <div class="font-serif font-semibold text-xl text-white">B.E. Computer Science & Engineering</div>
+              <div class="text-sm text-slate-300">Artificial Intelligence & Machine Learning · Sapthagiri NPS University</div>
+              <div class="font-mono text-[11px] pt-1" style="color: var(--ink-muted);">Bengaluru, Karnataka · Expected graduation 2029</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 / EXPERIENCE & RECOGNITION (GoodEarth Eco Futures + CodeAlpha)
+         ===================================================================== -->
+    <section id="experience" class="reveal px-6 sm:px-10 py-28 max-w-6xl mx-auto border-t" style="border-color: var(--hairline);">
+      <div class="font-mono text-xs tracking-[0.18em] uppercase mb-3" style="color: var(--accent-a);">03 / EXPERIENCE & RECOGNITION</div>
+      <h2 class="font-serif font-medium text-4xl sm:text-6xl tracking-[-0.025em] text-white mb-14">
+        Learning by doing.
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-7 flex flex-col gap-7">
+          <!-- GoodEarth Eco Futures Pvt Ltd -->
+          <div class="blend-card rounded-3xl p-7 sm:p-9 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.14em] uppercase">
+              <span style="color: var(--accent-a);">AI DEVELOPMENT INTERNSHIP</span>
+              <span style="color: var(--ink-muted);">SEP 2026 — PRESENT · BENGALURU</span>
+            </div>
+            <div>
+              <h3 class="font-serif font-medium text-3xl text-white">Good Earth Eco Futures Pvt Ltd</h3>
+              <div class="font-serif italic text-lg text-slate-300 mt-0.5">AI Development Intern · GoodEarth Malhar</div>
+            </div>
+            <p class="text-base leading-relaxed" style="color: var(--ink-body);">
+              Testing, building, and publishing AI applications powered by Cloud and Local LLMs, focusing on agentic building and automating end-to-end internal workflows. Integrating Smart Home IoT systems—including smart energy monitoring, climate control, and live dashboards—for sustainable residential communities at GoodEarth Malhar.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Agentic Building</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Workflow Automation</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Cloud & Local LLMs</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Smart Home IoT</span>
+            </div>
+          </div>
+
+          <!-- CodeAlpha -->
+          <div class="blend-card rounded-3xl p-7 sm:p-9 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.14em] uppercase">
+              <span style="color: var(--accent-a);">INTERNSHIP</span>
+              <span style="color: var(--ink-muted);">MAY 20 — JUNE 20, 2026 · VIRTUAL</span>
+            </div>
+            <div>
+              <h3 class="font-serif font-medium text-3xl text-white">CodeAlpha</h3>
+              <div class="font-serif italic text-lg text-slate-300 mt-0.5">Full Stack Development Intern</div>
+            </div>
+            <p class="text-base leading-relaxed" style="color: var(--ink-body);">
+              Completed a one-month internship developing and enhancing MERN applications, from responsive interfaces and authentication to backend API integration and database design. Applied debugging, data validation, and practical application development throughout the internship.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Certificate of Completion</span>
+              <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">Letter of Recommendation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-7">
+          <div class="blend-card rounded-3xl p-7 sm:p-9 flex-1 flex flex-col justify-between space-y-4">
+            <div class="font-mono text-[11px] tracking-[0.14em] uppercase" style="color: var(--accent-a);">AI PROMPT ENGINEERING COMPETITION</div>
+            <div>
+              <h3 class="font-serif font-medium text-3xl text-white">1st place. Prompt Wars 2026</h3>
+              <p class="text-base mt-2.5" style="color: var(--ink-body);">
+                Organized by the Department of CSE (AI & ML), Sapthagiri NPS University.
+              </p>
+            </div>
+          </div>
+
+          <div class="blend-card rounded-3xl p-7 sm:p-9 flex-1 flex flex-col justify-between space-y-4">
+            <div class="font-mono text-[11px] tracking-[0.14em] uppercase" style="color: var(--accent-a);">GOOGLE DEVELOPER GROUP</div>
+            <div>
+              <h3 class="font-serif font-medium text-3xl text-white">Build with AI Solution Challenge</h3>
+              <p class="text-base mt-2.5" style="color: var(--ink-body);">
+                Participant — designing and shipping practical AI-driven systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04 / MY TOOLKIT
+         ===================================================================== -->
+    <section id="toolkit" class="reveal px-6 sm:px-10 py-28 max-w-6xl mx-auto border-t" style="border-color: var(--hairline);">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
         <div>
-          <strong>What Nori does</strong>
-          <p>On-demand screen observation, grounded next-step guidance, progress verification, mistake recovery, and local text-to-speech.</p>
+          <div class="font-mono text-xs tracking-[0.18em] uppercase mb-3" style="color: var(--accent-a);">04 / MY TOOLKIT</div>
+          <h2 class="font-serif font-medium text-4xl sm:text-6xl tracking-[-0.025em] text-white">
+            Across the stack. <span class="italic chapter-gradient-text">Beyond the screen.</span>
+          </h2>
         </div>
+        <p class="text-base sm:text-lg max-w-sm" style="color: var(--ink-muted);">
+          The tools I use to turn ideas into working systems.
+        </p>
       </div>
-      <div class="boundary-item">
-        <span class="boundary-icon boundary-caution" aria-hidden="true">—</span>
-        <div>
-          <strong>Current scope</strong>
-          <p>Windows 11 single-monitor desktop. LibreOffice Calc is the verified benchmark preset; other applications use text-only guidance without coordinate overlays.</p>
-        </div>
-      </div>
-      <div class="boundary-item">
-        <span class="boundary-icon boundary-no" aria-hidden="true">✗</span>
-        <div>
-          <strong>What Nori doesn't do</strong>
-          <p>No automatic mouse or keyboard control. No background polling or screen streaming. No user accounts or cloud storage. No multi-monitor support.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
-<!-- ═══════════════  END UNSTUCK CASE STUDY  ═══════════════ -->
 
-<article class="featured project">
-<div class="feature-visual" aria-label="3D spatial mapping project"><div class="visual-top"><span>SPATIAL SYSTEMS</span><span>PROJECT / 02</span></div><div class="spatial-type" aria-hidden="true">3D<span>LAND.<br>SPACE.<br>POSSIBILITY.</span></div><div class="visual-bottom"><span>ULPIN / VOLUMETRIC CADASTRE</span><span aria-hidden="true">[ X, Y, Z ]</span></div></div>
-<div class="feature-copy"><p class="eyebrow">SMART INDIA HACKATHON</p><h3>A new dimension<br>to land records.</h3><p class="project-name">3D ULPIN & Volumetric Cadastral System</p><p>A 3D spatial mapping platform connecting computer vision, volumetric land-record visualization, and emergency rescue modes.</p><div class="tags"><span>Computer vision</span><span>3D visualization</span><span>Spatial mapping</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>The platform brings land records into three dimensions, with volumetric visualization and emergency rescue modes as part of the same spatial experience.</p></details></div>
-</article>
-<div class="project-grid">
-<article class="project card truthguard"><div class="card-top"><span class="project-number">03</span><span class="eyebrow">AI · MEDIA VERIFICATION</span><span class="card-symbol" aria-hidden="true">◎</span></div><h3>TruthGuard AI</h3><p class="project-subtitle">Deepfake detection & fact-checking</p><p>A media-verification platform with image, video, and audio analysis workflows, plus natural-language fact-checking powered by Gemma 2 9B.</p><div class="tags"><span>Next.js</span><span>FastAPI</span><span>Hugging Face</span><span>Firestore</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>Built a workflow supporting media uploads up to 1 GB, with configurable sensitivity and noise-reduction thresholds. An explainability dashboard and raw-signal analyzer make analysis results easier to inspect.</p><p>Integrated Gemma 2 9B through Hugging Face Inference APIs for claim verdicts, confidence levels, and credibility attribution. Firestore stores verification logs, while a monitoring dashboard tracks misinformation-spread indicators.</p></details></article>
-<article class="project card"><div class="card-top"><span class="project-number">04</span><span class="eyebrow">AI · HACKATHON</span><span class="card-symbol" aria-hidden="true">✳</span></div><h3>AgriVision Pro</h3><p class="project-subtitle">Intelligence for agriculture</p><p>An AI-powered agricultural dashboard bringing automated crop disease diagnostics and real-time local weather into one view.</p><div class="tags"><span>Artificial intelligence</span><span>Crop diagnostics</span><span>Weather telemetry</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>An AI image-scanning workflow helps identify potential plant diseases and health problems. Localized weather telemetry and native-language interaction bring field conditions and accessible communication into the same experience for rural farmers.</p></details></article>
-<article class="project card"><div class="card-top"><span class="project-number">05</span><span class="eyebrow">HARDWARE · AUTOMATION</span><span class="card-symbol" aria-hidden="true">⌘</span></div><h3>Voice to action.</h3><p class="project-subtitle">Voice-Controlled IoT Prototype</p><p>A voice-automated hardware prototype connecting Python speech recognition, ambient light sensing, and Arduino serial control.</p><div class="tags"><span>Python</span><span>Arduino Uno</span><span>LDR sensors</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>Speech recognition provides the voice interface, serial communication connects Python with Arduino, and an LDR sensor adds ambient light input.</p></details></article>
-<article class="project card"><div class="card-top"><span class="project-number">06</span><span class="eyebrow">BACKEND ENGINEERING</span><span class="card-symbol" aria-hidden="true">{ }</span></div><h3>CodeAlpha</h3><p class="project-subtitle">E-Commerce Service</p><p>RESTful backend architecture for an e-commerce platform, deployed on Render with persistent database routing.</p><div class="tags"><span>RESTful APIs</span><span>Render</span><span>Database integration</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>The project focuses on the service layer: RESTful backend architecture, persistent database routing, and deployment on Render.</p></details></article>
-<article class="project card"><div class="card-top"><span class="project-number">07</span><span class="eyebrow">FULL-STACK · PRODUCTIVITY</span><span class="card-symbol" aria-hidden="true">≡</span></div><h3>Task Management</h3><p class="project-subtitle">From to-do to done.</p><p>A responsive MERN application for creating, organizing, and tracking tasks, with dynamic React workflows and persistent backend services.</p><div class="tags"><span>React</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span></div><details><summary>Inside the project <span aria-hidden="true">+</span></summary><p>Designed APIs and backend services with data validation, React state management, and performance-focused UI/UX to support everyday task management.</p></details></article>
-</div>
-</section>
-<section id="about" class="about wrap" aria-labelledby="about-title"><p class="eyebrow">02 / A LITTLE ABOUT ME</p><div class="about-grid"><div><h2 id="about-title">Curiosity is the start.<br><span>Building is the point.</span></h2><p>I'm Akash, an engineering student in Bengaluru working across full-stack development, artificial intelligence, and IoT. My projects range from media verification and agricultural intelligence to spatial mapping and voice-controlled hardware. I've also completed a full-stack development internship at CodeAlpha.</p><p>I'm interested in the places these disciplines meet—and what I can build when they do.</p></div><div class="academic"><div class="academic-top"><span class="eyebrow">ACADEMIC SNAPSHOT</span><span aria-hidden="true">↗</span></div><strong>9.75<span>SGPA</span></strong><h3>B.E. Computer Science<br>& Engineering</h3><p>Artificial Intelligence & Machine Learning</p><div class="university">Sapthagiri NPS University<br><span>Bengaluru, Karnataka · Expected graduation 2029</span></div></div></div></section>
-<section id="experience" class="experience wrap" aria-labelledby="experience-title"><div class="section-heading"><div><p class="eyebrow">03 / EXPERIENCE & RECOGNITION</p><h2 id="experience-title">Learning by doing.</h2></div></div><div class="experience-grid"><article class="internship"><p class="eyebrow">MAY 20 – JUNE 20, 2026 · VIRTUAL</p><h3>CodeAlpha</h3><p class="experience-role">Full Stack Development Intern</p><p>Completed a one-month internship developing and enhancing MERN applications, from responsive interfaces and authentication to backend API integration and database design.</p><p>Applied debugging, data validation, and practical application development throughout the internship.</p><div class="tags"><span>Certificate of Completion</span><span>Letter of Recommendation</span></div></article><div class="recognition"><article><p class="eyebrow">AI PROMPT ENGINEERING COMPETITION</p><h3><span>1st place.</span> Prompt Wars 2026</h3><p>Organized by the Department of CSE (AI & ML), Sapthagiri NPS University.</p></article><article><p class="eyebrow">GOOGLE DEVELOPER GROUP</p><h3>Build with AI Solution Challenge</h3><p>Participant</p></article></div></div></section>
-<section id="skills" class="skills wrap" aria-labelledby="skills-title"><div class="section-heading"><div><p class="eyebrow">04 / MY TOOLKIT</p><h2 id="skills-title">Across the stack.<br>Beyond the screen.</h2></div><p>The tools I use to turn<br>ideas into working systems.</p></div><div class="skill-list">
-<div class="skill-row"><span class="skill-index">01</span><h3>Languages</h3><p>Java <b>·</b> Python <b>·</b> C <b>·</b> C++ <b>·</b> JavaScript (ES6+) <b>·</b> TypeScript <b>·</b> HTML5 <b>·</b> CSS3</p></div>
-<div class="skill-row"><span class="skill-index">02</span><h3>Frontend</h3><p>React <b>·</b> Next.js <b>·</b> Tailwind CSS <b>·</b> Responsive UI Design <b>·</b> WebRTC</p></div>
-<div class="skill-row"><span class="skill-index">03</span><h3>Backend</h3><p>Node.js <b>·</b> Express.js <b>·</b> FastAPI <b>·</b> RESTful APIs <b>·</b> Socket.io</p></div>
-<div class="skill-row"><span class="skill-index">04</span><h3>Data & cloud</h3><p>MongoDB (MERN) <b>·</b> Firebase <b>·</b> Cloud Firestore <b>·</b> Firebase Hosting <b>·</b> Database Design</p></div>
-<div class="skill-row"><span class="skill-index">05</span><h3>Desktop & IoT</h3><p>Electron <b>·</b> Arduino Uno <b>·</b> LDR sensors <b>·</b> Serial communication <b>·</b> Speech Recognition <b>·</b> Windows DPAPI</p></div>
-<div class="skill-row"><span class="skill-index">06</span><h3>Developer tools</h3><p>Git <b>·</b> GitHub <b>·</b> GitHub Actions CI <b>·</b> Render <b>·</b> VS Code <b>·</b> Postman <b>·</b> Debugging & Testing <b>·</b> Google Antigravity</p></div><div class="skill-row"><span class="skill-index">07</span><h3>AI & machine learning</h3><p>Google Gemini API <b>·</b> Gemma 2 9B <b>·</b> Hugging Face Inference APIs <b>·</b> Tesseract OCR <b>·</b> Prompt Engineering <b>·</b> AI Image Analysis</p></div></div></section>
-<section id="profile" class="closing wrap"><p class="eyebrow">LET'S CONNECT</p><div class="closing-top"><h2>Always curious.<br><span>Always building.</span></h2><a class="round-link" href="mailto:akashgamerz6575@gmail.com" aria-label="Email Akash V">↗</a></div><div class="contact-links"><a href="mailto:akashgamerz6575@gmail.com">akashgamerz6575@gmail.com <span aria-hidden="true">↗</span></a><a href="https://github.com/akashgamerz6575-spec" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/akash-v-76aa8b3a7" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><div class="profile-meta"><div><span class="eyebrow">BASED IN</span><p>Bengaluru, Karnataka, India</p></div><div><span class="eyebrow">LANGUAGES I SPEAK</span><p>English · Kannada · Tamil · Hindi</p></div><div><span class="eyebrow">FOCUS</span><p>Full-stack · AI · IoT</p></div></div></section>
-</main>
-<footer class="footer wrap"><a href="#" class="wordmark" aria-label="Akash V home">av<span>✳</span></a><p>© <span id="year">2026</span> Akash V</p><a href="#">Back to top <span aria-hidden="true">↑</span></a></footer>
-<script src="script.js"></script>
-</body></html>
+      <div id="toolkit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- =====================================================================
+         LET'S CONNECT
+         ===================================================================== -->
+    <section id="connect" class="reveal px-6 sm:px-10 py-28 pb-32 max-w-6xl mx-auto border-t" style="border-color: var(--hairline);">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="font-mono text-xs tracking-[0.18em] uppercase" style="color: var(--accent-a);">LET'S CONNECT</div>
+          <h2 class="font-serif font-medium text-5xl sm:text-7xl tracking-[-0.03em] leading-[1.02] text-white">
+            Always curious.<br /><span class="italic chapter-gradient-text">Always building.</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-3.5 pt-3">
+            <button id="copy-email-btn" type="button" class="btn-luminous">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>akashgamerz6575@gmail.com</span>
+            </button>
+            <a href="https://github.com/akashgamerz6575-spec" target="_blank" rel="noopener noreferrer" class="btn-subtle">
+              <span>GitHub ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/akash-v-aiml/" target="_blank" rel="noopener noreferrer" class="btn-subtle">
+              <span>LinkedIn ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-6 font-mono text-xs">
+          <div class="space-y-1.5">
+            <div class="uppercase tracking-[0.16em]" style="color: var(--ink-muted);">BASED IN</div>
+            <div class="font-serif text-base text-white">Bengaluru, Karnataka, India</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="uppercase tracking-[0.16em]" style="color: var(--ink-muted);">FOCUS</div>
+            <div class="font-serif text-base text-white">Full-stack · AI · IoT</div>
+          </div>
+          <div class="col-span-2 space-y-1.5">
+            <div class="uppercase tracking-[0.16em]" style="color: var(--ink-muted);">LANGUAGES I SPEAK</div>
+            <div class="font-serif text-base text-white">English · Kannada · Tamil · Hindi</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-24 pt-7 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[11px]" style="border-color: var(--hairline); color: var(--ink-muted);">
+        <span>© 2026 Akash V</span>
+        <span>BENGALURU, INDIA</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. VERBATIM CONTENT DATA
+    // =========================================================================
+    const NORI_TABS = {
+      approach: `
+        <p class="mb-3"><strong class="text-white">The problem:</strong> Beginners don’t need automation. They need someone beside them. Most software help is either a passive wall of documentation or full automation that removes agency.</p>
+        <p><strong class="text-white">The approach:</strong> Unstuck captures the screen only when asked. Gemini reads the visible state, Nori translates it into one clear next action, and local Tesseract OCR grounds pass-through bounding-box highlights the user can click straight through.</p>
+      `,
+      architecture: `
+        <ul class="space-y-2.5">
+          <li><strong class="text-white">Main Process:</strong> Orchestrates screen capture, Tesseract OCR worker, Gemini API client, and Windows DPAPI credential encryption. Raw keys never cross IPC boundaries.</li>
+          <li><strong class="text-white">Coach & Overlay Renderers:</strong> Context-isolated coaching window with Web Speech API TTS + transparent click-through bounding-box overlay.</li>
+          <li><strong class="text-white">BYOK Privacy:</strong> Encrypted at rest with Windows DPAPI—never plaintext, never logged, sent only to Google’s official endpoint.</li>
+        </ul>
+      `,
+      boundaries: `
+        <ul class="space-y-2.5">
+          <li><strong class="text-white">What Nori does:</strong> On-demand screen observation, grounded next-step guidance, progress verification, mistake recovery, and local TTS.</li>
+          <li><strong class="text-white">Current scope:</strong> Windows 11 single-monitor desktop. LibreOffice Calc is the verified benchmark preset; other apps use text-only guidance.</li>
+          <li><strong class="text-white">What Nori doesn't do:</strong> No automatic mouse/keyboard control, no background polling or screen streaming, no user accounts or cloud storage.</li>
+        </ul>
+      `
+    };
+
+    const PROJECTS = [
+      {
+        id: 'ulpin',
+        num: '02',
+        meta: 'SPATIAL SYSTEMS · SMART INDIA HACKATHON',
+        title: 'A new dimension to land records.',
+        subtitle: '3D ULPIN & Volumetric Cadastral System',
+        description: 'A 3D spatial mapping platform connecting computer vision, volumetric land-record visualization, and emergency rescue modes.',
+        inside: 'The platform brings land records into three dimensions, with volumetric visualization and emergency rescue modes as part of the same spatial experience.',
+        tags: ['Computer vision', '3D visualization', 'Spatial mapping'],
+        repoUrl: 'https://github.com/akashgamerz6575-spec/SIH-Hackathon',
+        liveUrl: null,
+        mood: ['#06B6D4', '#34D399']
+      },
+      {
+        id: 'truthguard',
+        num: '03',
+        meta: 'AI · MEDIA VERIFICATION',
+        title: 'TruthGuard AI',
+        subtitle: 'Deepfake detection & fact-checking',
+        description: 'A media-verification platform with image, video, and audio analysis workflows, plus natural-language fact-checking powered by Gemma 2 9B.',
+        inside: 'Built a workflow supporting media uploads up to 1 GB with configurable sensitivity and noise-reduction thresholds, an explainability dashboard, raw-signal analyzer, Gemma 2 9B claim verdicts via Hugging Face Inference APIs, and Firestore verification logs.',
+        tags: ['Next.js', 'FastAPI', 'Hugging Face', 'Firestore'],
+        repoUrl: 'https://github.com/akashgamerz6575-spec/DeepFake-Attack',
+        liveUrl: null,
+        mood: ['#EC4899', '#8B5CF6']
+      },
+      {
+        id: 'agrivision',
+        num: '04',
+        meta: 'AI · HACKATHON',
+        title: 'AgriVision Pro',
+        subtitle: 'Intelligence for agriculture',
+        description: 'An AI-powered agricultural dashboard bringing automated crop disease diagnostics and real-time local weather into one view.',
+        inside: 'An AI image-scanning workflow helps identify potential plant diseases and health problems. Localized weather telemetry and native-language interaction bring field conditions and accessible communication into the same experience for rural farmers.',
+        tags: ['Artificial intelligence', 'Crop diagnostics', 'Weather telemetry'],
+        repoUrl: 'https://github.com/akashgamerz6575-spec/AgriVision',
+        liveUrl: 'https://agrishield-x.vercel.app',
+        mood: ['#10B981', '#F59E0B']
+      },
+      {
+        id: 'voice-iot',
+        num: '05',
+        meta: 'HARDWARE · AUTOMATION',
+        title: 'Voice to action.',
+        subtitle: 'Voice-Controlled IoT Prototype',
+        description: 'A voice-automated hardware prototype connecting Python speech recognition, ambient light sensing, and Arduino serial control.',
+        inside: 'Speech recognition provides the voice interface, serial communication connects Python with Arduino, and an LDR sensor adds ambient light input.',
+        tags: ['Python', 'Arduino Uno', 'LDR sensors'],
+        repoUrl: null,
+        liveUrl: null,
+        mood: ['#F59E0B', '#FB7185']
+      },
+      {
+        id: 'codealpha-ecom',
+        num: '06',
+        meta: 'BACKEND ENGINEERING',
+        title: 'CodeAlpha — E-Commerce Service',
+        subtitle: 'RESTful backend architecture',
+        description: 'RESTful backend architecture for an e-commerce platform, deployed on Render with persistent database routing.',
+        inside: 'The project focuses on the service layer: RESTful backend architecture, persistent database routing, and deployment on Render.',
+        tags: ['RESTful APIs', 'Render', 'Database integration'],
+        repoUrl: 'https://github.com/akashgamerz6575-spec/CodeAlpha-E-commerce',
+        liveUrl: 'https://codealpha-e-commerce-gagj.onrender.com',
+        mood: ['#38BDF8', '#818CF8']
+      },
+      {
+        id: 'task-mgmt',
+        num: '07',
+        meta: 'FULL-STACK · PRODUCTIVITY',
+        title: 'Task Management',
+        subtitle: 'From to-do to done.',
+        description: 'A responsive MERN application for creating, organizing, and tracking tasks, with dynamic React workflows and persistent backend services.',
+        inside: 'Designed APIs and backend services with data validation, React state management, and performance-focused UI/UX to support everyday task management.',
+        tags: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+        repoUrl: 'https://github.com/akashgamerz6575-spec/Task-Manager',
+        liveUrl: null,
+        mood: ['#22D3EE', '#A855F7']
+      }
+    ];
+
+    const TOOLKIT = [
+      { num: '01', name: 'Languages', items: 'Java · Python · C · C++ · JavaScript (ES6+) · TypeScript · HTML5 · CSS3' },
+      { num: '02', name: 'Frontend', items: 'React · Next.js · Tailwind CSS · Responsive UI Design · WebRTC' },
+      { num: '03', name: 'Backend', items: 'Node.js · Express.js · FastAPI · RESTful APIs · Socket.io' },
+      { num: '04', name: 'Data & cloud', items: 'MongoDB (MERN) · Firebase · Cloud Firestore · Firebase Hosting · Database Design' },
+      { num: '05', name: 'Desktop & IoT', items: 'Electron · Arduino Uno · LDR sensors · Serial communication · Speech Recognition · Windows DPAPI' },
+      { num: '06', name: 'Developer tools', items: 'Git · GitHub · GitHub Actions CI · Render · VS Code · Postman · Debugging & Testing · Google Antigravity' },
+      { num: '07', name: 'AI & machine learning', items: 'Google Gemini API · Gemma 2 9B · Hugging Face Inference APIs · Tesseract OCR · Prompt Engineering · AI Image Analysis' }
+    ];
+
+    // =========================================================================
+    // 2. ONE UNIFIED LIVING THREE.JS WORLD (Zero Scissoring, Pure Blend)
+    // =========================================================================
+    const worldCanvas = document.getElementById('world-canvas');
+    const CHAPTER_MOODS = [
+      { bg: '#070913', a: '#22D3EE', b: '#8B5CF6' }, // Hero: Electric Cyan & Violet
+      { bg: '#060E17', a: '#06B6D4', b: '#34D399' }, // Work: Aqua & Mint
+      { bg: '#100818', a: '#EC4899', b: '#8B5CF6' }, // Work II: Rose Magenta & Violet
+      { bg: '#061210', a: '#10B981', b: '#F59E0B' }, // About / GoodEarth: Emerald & Warm Gold
+      { bg: '#080816', a: '#38BDF8', b: '#A855F7' }  // Connect: Sky & Ultraviolet
+    ];
+
+    const worldState = {
+      scroll: 0,
+      smoothScroll: 0,
+      velocity: 0,
+      pulse: 0,
+      bigBangActive: false,
+      bigBangStart: 0,
+      bigBangDuration: 9.5,
+      soundEnabled: true,
+      entered: false,
+      introActive: false,
+      introStart: 0,
+      introDuration: 10.0,
+      mouseX: 0,
+      mouseY: 0,
+      smoothMouseX: 0,
+      smoothMouseY: 0,
+      overrideMood: null,
+      activeProjectId: PROJECTS[0].id
+    };
+
+    // Custom GLSL Simplex-Noise Organic Sculptural Entity (Hero -> Evolves on Scroll)
+    const SCULPT_VERT = `
+      uniform float uTime;
+      uniform float uScroll;
+      uniform float uPulse;
+      uniform float uChaos;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      varying float vElev;
+      varying float vLocalY;
+
+      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+      vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+      float snoise(vec3 v) {
+        const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+        vec3 i  = floor(v + dot(v, C.yyy));
+        vec3 x0 = v - i + dot(i, C.xxx);
+        vec3 g = step(x0.yzx, x0.xyz);
+        vec3 l = 1.0 - g;
+        vec3 i1 = min(g.xyz, l.zxy);
+        vec3 i2 = max(g.xyz, l.zxy);
+        vec3 x1 = x0 - i1 + C.xxx;
+        vec3 x2 = x0 - i2 + C.yyy;
+        vec3 x3 = x0 - D.yyy;
+        i = mod289(i);
+        vec4 p = permute(permute(permute(
+                  i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+        float n_ = 0.142857142857;
+        vec3 ns = n_ * D.wyz - D.xzx;
+        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+        vec4 x_ = floor(j * ns.z);
+        vec4 y_ = floor(j - 7.0 * x_);
+        vec4 x = x_ * ns.x + ns.yyyy;
+        vec4 y = y_ * ns.x + ns.yyyy;
+        vec4 h = 1.0 - abs(x) - abs(y);
+        vec4 b0 = vec4(x.xy, y.xy);
+        vec4 b1 = vec4(x.zw, y.zw);
+        vec4 s0 = floor(b0) * 2.0 + 1.0;
+        vec4 s1 = floor(b1) * 2.0 + 1.0;
+        vec4 sh = -step(h, vec4(0.0));
+        vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+        vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+        vec3 p0 = vec3(a0.xy, h.x);
+        vec3 p1 = vec3(a0.zw, h.y);
+        vec3 p2 = vec3(a1.xy, h.z);
+        vec3 p3 = vec3(a1.zw, h.w);
+        vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+        vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+        m = m * m;
+        return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+      }
+
+      void main() {
+        float freq = 1.35 + uScroll * 1.45;
+        float n1 = snoise(normal * freq + vec3(uTime * 0.16, uTime * 0.11, uScroll * 2.0));
+        float n2 = snoise(normal * (freq * 1.9) - vec3(uTime * 0.22)) * 0.30;
+        float wave = sin(length(position.xy) * 5.0 - uTime * 5.5) * uPulse * 0.28;
+        vElev = n1 + n2;
+        vLocalY = position.y / 1.75;
+        float amp = 0.28 + uScroll * 0.26 + uChaos * 0.65;
+        vec3 displaced = position + normal * (vElev * amp + wave);
+        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewPos = -mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+
+    const SCULPT_FRAG = `
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uBg;
+      uniform float uFlash;
+      uniform float uReveal;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      varying float vElev;
+      varying float vLocalY;
+
+      void main() {
+        vec3 N = normalize(vNormal);
+        vec3 V = normalize(vViewPos);
+        vec3 L1 = normalize(vec3(2.2, 2.8, 3.6));
+        vec3 H1 = normalize(L1 + V);
+
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+        float spec = pow(max(dot(N, H1), 0.0), 38.0);
+        float ridge = smoothstep(-0.55, 0.75, vElev);
+
+        vec3 core = mix(uBg * 1.6, uColorB * 0.72, ridge);
+        vec3 col = mix(core, uColorA, clamp(fresnel * 1.15, 0.0, 1.0));
+        col += vec3(1.0) * spec * 0.65;
+        // Codrops-style organic noise-dissolve materialization frontier (top-to-bottom sweep)
+        float metric = -vLocalY * 0.62 + vElev * 0.38;
+        if (metric > uReveal) discard;
+        float edge = smoothstep(uReveal - 0.24, uReveal, metric) * step(uReveal, 1.45);
+        col += mix(uColorA, vec3(1.0), 0.55) * edge * 2.2;
+        col = mix(col, vec3(1.0, 0.96, 0.90), clamp(uFlash, 0.0, 1.0));
+        gl_FragColor = vec4(col, 0.92);
+      }
+    `;
+
+    // Flowing Aurora Silk Ribbon Plane Shader (Deep Living Atmospheric Backdrop)
+    const SILK_VERT = `
+      uniform float uTime;
+      uniform float uScroll;
+      varying vec2 vUv;
+      varying float vWave;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float w1 = sin(p.x * 0.35 + uTime * 0.45 + uScroll * 4.5) * 0.85;
+        float w2 = cos(p.y * 0.42 - uTime * 0.35 + uScroll * 3.0) * 0.65;
+        p.z += w1 + w2;
+        vWave = (w1 + w2) * 0.5;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `;
+
+    const SILK_FRAG = `
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uBg;
+      uniform float uAlpha;
+      varying vec2 vUv;
+      varying float vWave;
+      void main() {
+        float fadeX = smoothstep(0.0, 0.25, vUv.x) * smoothstep(1.0, 0.75, vUv.x);
+        float fadeY = smoothstep(0.0, 0.28, vUv.y) * smoothstep(1.0, 0.72, vUv.y);
+        float band = smoothstep(-0.6, 0.65, vWave);
+        vec3 col = mix(uColorB, uColorA, band);
+        float alpha = fadeX * fadeY * (0.14 + band * 0.16) * uAlpha;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
+    // Soft Glowing Circular Bokeh Particle Shader (Never Ugly Squares!)
+    const BOKEH_VERT = `
+      attribute float aScale;
+      attribute float aPhase;
+      uniform float uTime;
+      uniform float uScroll;
+      uniform float uPulse;
+      uniform float uImplode;
+      varying float vPhase;
+      void main() {
+        vPhase = aPhase;
+        vec3 p = position;
+        float grow = (1.0 + uScroll * 0.45 + uPulse * 0.35) * (1.0 - uImplode * 0.88);
+        p *= grow;
+        p.y += sin(uTime * 0.6 + aPhase * 6.2831) * 0.35;
+        p.x += cos(uTime * 0.45 + aPhase * 6.2831) * 0.25;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = aScale * (220.0 / max(1.0, -mv.z));
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+
+    const BOKEH_FRAG = `
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uAlpha;
+      varying float vPhase;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float glow = pow(1.0 - d * 2.0, 2.2);
+        vec3 col = mix(uColorA, uColorB, fract(vPhase * 2.3));
+        gl_FragColor = vec4(col, glow * 0.65 * uAlpha);
+      }
+    `;
+
+    // Pixel-by-Pixel GLSL FBM Plasma Shockwave + Spectral Chromatic Wavefront Shader
+    const SHOCK_VERT = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
+
+    const SHOCK_FRAG = `
+      uniform float uProgress;
+      uniform float uTime;
+      uniform float uIntensity;
+      varying vec2 vUv;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 5; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.05;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = (vUv - 0.5) * 2.0;
+        float r = length(uv);
+        float angle = atan(uv.y, uv.x);
+
+        // High-frequency radial plasma filaments & pixel-level micro-turbulence
+        float turb = fbm(vec2(angle * 4.5 + uTime * 1.4, r * 6.5 - uProgress * 9.0));
+        float fine = fbm(vec2(angle * 14.0 - uTime * 2.2, r * 18.0 - uProgress * 16.0));
+        float distR = r + (turb - 0.5) * 0.16 + (fine - 0.5) * 0.055;
+
+        float waveR = uProgress * 1.45;
+        // Chromatic RGB dispersion across the shockwave frontier
+        float ringR = exp(-pow((distR - waveR + 0.022) * 18.0, 2.0));
+        float ringG = exp(-pow((distR - waveR) * 22.0, 2.0));
+        float ringB = exp(-pow((distR - waveR - 0.024) * 18.0, 2.0));
+
+        // Secondary trailing ionization shock ring
+        float ring2 = exp(-pow((distR - waveR * 0.68) * 14.0, 2.0)) * 0.55;
+
+        // Blinding white-hot center singularity flash at early uProgress
+        float coreFlash = exp(-r * r * 9.0) * exp(-uProgress * 4.2);
+
+        // Radial micro-sparks in the wake
+        float rays = pow(max(0.0, fbm(vec2(angle * 22.0, r * 3.0 - uProgress * 5.0))), 3.0) * smoothstep(waveR + 0.05, 0.0, r) * 0.85;
+
+        vec3 col = vec3(0.0);
+        col += vec3(1.0, 0.35, 0.72) * ringR * 1.25;
+        col += vec3(0.95, 0.98, 1.0) * ringG * 1.35;
+        col += vec3(0.12, 0.92, 1.0) * ringB * 1.45;
+        col += vec3(0.58, 0.35, 1.0) * ring2 * (0.7 + fine);
+        col += vec3(1.0, 0.96, 0.88) * coreFlash * 2.2;
+        col += mix(vec3(0.15, 0.9, 1.0), vec3(1.0, 0.75, 0.35), turb) * rays;
+
+        float alpha = clamp((ringR + ringG + ringB + ring2 + coreFlash + rays) * uIntensity * smoothstep(1.0, 0.65, uProgress), 0.0, 1.0);
+        if (alpha < 0.004) discard;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
+    // GPU-Accelerated 6,000-Star Multi-Scale Spiral Galaxy Shader (Pixel-Crisp Star Cores)
+    const GALAXY_VERT = `
+      attribute vec3 aColor;
+      attribute float aSize;
+      attribute float aRadius;
+      attribute float aAngle;
+      attribute float aHeight;
+      uniform float uTime;
+      uniform float uExpand;
+      uniform float uSwirl;
+      uniform float uAlpha;
+      varying vec3 vColor;
+      varying float vAlpha;
+
+      void main() {
+        vColor = aColor;
+        vAlpha = uAlpha;
+        // Keplerian differential spiral rotation (inner stars orbit faster than outer arms)
+        float ang = aAngle + uSwirl * (1.8 / (aRadius * 0.38 + 0.45)) + uTime * 0.14;
+        float r = aRadius * uExpand;
+        vec3 p = vec3(
+          cos(ang) * r,
+          aHeight * (0.4 + 0.6 * uExpand) + sin(ang * 3.0 + uTime) * 0.12,
+          sin(ang) * r
+        );
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = aSize * (290.0 / max(1.0, -mv.z));
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+
+    const GALAXY_FRAG = `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        // Hot pin-sharp star core + soft atmospheric halo
+        float core = exp(-d * d * 48.0);
+        float halo = pow(1.0 - d * 2.0, 2.4) * 0.55;
+        vec3 col = mix(vColor, vec3(1.0), core * 0.85);
+        gl_FragColor = vec4(col, (core + halo) * vAlpha);
+      }
+    `;
+
+    // =========================================================================
+    // PROCEDURAL WEB AUDIO API — CINEMATIC COLLISION & BIG BANG SOUND ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    function playBigBangAudio() {
+      if (!worldState.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const t0 = audioCtx.currentTime;
+        const tImpact = t0 + 1.45;
+        const tEnd = t0 + 9.7;
+
+        // Studio Master Bus: Warm Low-Shelf + 3.8s Stereo Hall Convolution Reverb + Soft Compressor
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-15, t0);
+        comp.ratio.setValueAtTime(3.2, t0);
+
+        const warmShelf = audioCtx.createBiquadFilter();
+        warmShelf.type = 'lowshelf';
+        warmShelf.frequency.setValueAtTime(160, t0);
+        warmShelf.gain.setValueAtTime(4.5, t0);
+
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.88, t0);
+        master.gain.setValueAtTime(0.88, tEnd - 1.2);
+        master.gain.exponentialRampToValueAtTime(0.0008, tEnd);
+
+        const dryBus = audioCtx.createGain();
+        dryBus.gain.value = 0.46;
+        const hall = getWarmHallReverb(audioCtx, 3.8);
+
+        dryBus.connect(warmShelf);
+        hall.output.connect(warmShelf);
+        warmShelf.connect(comp);
+        comp.connect(master);
+        master.connect(audioCtx.destination);
+
+        // ACT 1 (0.0s -> 1.45s): Deep Warm Gravitational Cello Swell + Pink-Noise Vacuum In-Breath
+        [55.0, 82.41, 110.0].forEach((baseF, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filt = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(baseF, t0);
+          osc.frequency.exponentialRampToValueAtTime(baseF * 1.5, tImpact);
+          filt.type = 'lowpass';
+          filt.frequency.setValueAtTime(160, t0);
+          filt.frequency.exponentialRampToValueAtTime(1400, tImpact);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.exponentialRampToValueAtTime(0.28 - idx * 0.05, tImpact - 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0008, tImpact + 0.25);
+          osc.connect(filt); filt.connect(g);
+          g.connect(dryBus); g.connect(hall.input);
+          osc.start(t0); osc.stop(tImpact + 0.3);
+        });
+
+        // Pink-noise gravitational rush into impact + lush warm shockwave exhale
+        const pLen = Math.floor(audioCtx.sampleRate * 4.2);
+        const pBuf = audioCtx.createBuffer(1, pLen, audioCtx.sampleRate);
+        const pd = pBuf.getChannelData(0);
+        let p0 = 0, p1 = 0, p2 = 0;
+        for (let i = 0; i < pLen; i++) {
+          const w = Math.random() * 2 - 1;
+          p0 = 0.997 * p0 + w * 0.029;
+          p1 = 0.985 * p1 + w * 0.032;
+          p2 = 0.950 * p2 + w * 0.048;
+          pd[i] = (p0 + p1 + p2) * 1.6;
+        }
+        const pSrc = audioCtx.createBufferSource();
+        pSrc.buffer = pBuf;
+        const pFilt = audioCtx.createBiquadFilter();
+        pFilt.type = 'lowpass';
+        pFilt.Q.setValueAtTime(1.4, t0);
+        pFilt.frequency.setValueAtTime(180, t0);
+        pFilt.frequency.exponentialRampToValueAtTime(2800, tImpact);
+        pFilt.frequency.exponentialRampToValueAtTime(190, tImpact + 2.6);
+        const pG = audioCtx.createGain();
+        pG.gain.setValueAtTime(0.002, t0);
+        pG.gain.linearRampToValueAtTime(0.32, tImpact - 0.05);
+        pG.gain.setValueAtTime(0.58, tImpact);
+        pG.gain.exponentialRampToValueAtTime(0.0008, tImpact + 2.7);
+        pSrc.connect(pFilt); pFilt.connect(pG);
+        pG.connect(dryBus); pG.connect(hall.input);
+        pSrc.start(t0); pSrc.stop(t0 + 4.18);
+
+        // ACT 2 (1.45s): Deep Chest-Thumping Cinematic Sub-Impact (Zero Harsh Buzz)
+        const sub = audioCtx.createOscillator();
+        const subG = audioCtx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(135, tImpact);
+        sub.frequency.exponentialRampToValueAtTime(34, tImpact + 0.85);
+        sub.frequency.linearRampToValueAtTime(36.71, tImpact + 3.2); // settles on D1
+        subG.gain.setValueAtTime(0.001, t0);
+        subG.gain.setValueAtTime(0.85, tImpact);
+        subG.gain.exponentialRampToValueAtTime(0.24, tImpact + 1.6);
+        subG.gain.exponentialRampToValueAtTime(0.0008, tImpact + 4.4);
+        sub.connect(subG); subG.connect(dryBus); subG.connect(hall.input);
+        sub.start(tImpact); sub.stop(tImpact + 4.5);
+
+        // ACT 2 -> 4 (1.5s -> 7.4s): Wide Interstellar Warm String/Organ Pad in Hall Reverb
+        const padFilt = audioCtx.createBiquadFilter();
+        padFilt.type = 'lowpass';
+        padFilt.Q.setValueAtTime(1.1, tImpact);
+        padFilt.frequency.setValueAtTime(340, tImpact + 0.05);
+        padFilt.frequency.exponentialRampToValueAtTime(1950, tImpact + 2.2);
+        padFilt.frequency.exponentialRampToValueAtTime(360, tEnd - 0.2);
+        padFilt.connect(dryBus);
+        padFilt.connect(hall.input);
+
+        const galaxyChord = [146.83, 220.00, 293.66, 369.99, 440.00, 554.37]; // Wide Dmaj9
+        galaxyChord.forEach((f, idx) => {
+          const oA = audioCtx.createOscillator();
+          const oB = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          oA.type = 'triangle';
+          oB.type = 'sine';
+          oA.frequency.setValueAtTime(f, tImpact + 0.06);
+          oB.frequency.setValueAtTime(f * 1.004, tImpact + 0.06);
+          g.gain.setValueAtTime(0.0005, tImpact + 0.06);
+          g.gain.linearRampToValueAtTime(0.11, tImpact + 1.0 + idx * 0.07);
+          g.gain.setValueAtTime(0.10, tEnd - 1.8);
+          g.gain.exponentialRampToValueAtTime(0.0004, tEnd - 0.1);
+          oA.connect(g); oB.connect(g); g.connect(padFilt);
+          oA.start(tImpact + 0.06); oB.start(tImpact + 0.06);
+          oA.stop(tEnd); oB.stop(tEnd);
+        });
+
+        // Felt-Piano Cosmic Echoes Floating Across the Overhead Spiral Galaxy (1.55s -> 6.4s)
+        const echoes = [
+          { t: 1.50, f: 146.83, d: 3.6, v: 0.28, p: 0.0 },   // D3 impact anchor
+          { t: 2.15, f: 440.00, d: 2.8, v: 0.20, p: -0.45 }, // A4
+          { t: 2.75, f: 554.37, d: 2.8, v: 0.19, p: 0.42 },  // C#5
+          { t: 3.35, f: 739.99, d: 3.0, v: 0.18, p: -0.35 }, // F#5
+          { t: 4.05, f: 587.33, d: 3.0, v: 0.18, p: 0.35 },  // D5
+          { t: 4.85, f: 659.25, d: 2.8, v: 0.16, p: -0.28 }, // E5
+          { t: 5.55, f: 880.00, d: 2.6, v: 0.14, p: 0.28 }   // A5 resolution echo
+        ];
+        echoes.forEach((n) => playFeltPianoNote(audioCtx, dryBus, hall.input, n.f, t0 + n.t, n.d, n.v, n.p));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // STUDIO-GRADE WEB AUDIO ENGINE (Stereo Hall Convolution Reverb + Felt Piano)
+    // =========================================================================
+    let cachedHallIR = null;
+    function getWarmHallReverb(ctx, duration = 3.8) {
+      if (!cachedHallIR || cachedHallIR.sampleRate !== ctx.sampleRate) {
+        const len = Math.floor(ctx.sampleRate * duration);
+        const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < len; i++) {
+            const t = i / len;
+            const env = Math.pow(1 - t, 2.75);
+            const white = Math.random() * 2 - 1;
+            // Warm hall damping: progressively softer highs over the tail
+            const damp = 0.22 * (1 - t * 0.72);
+            lp += damp * (white - lp);
+            data[i] = lp * env;
+          }
+        }
+        cachedHallIR = buf;
+      }
+      const preDelay = ctx.createDelay(0.1);
+      preDelay.delayTime.value = 0.028; // 28ms hall pre-delay keeps transients clear
+      const convolver = ctx.createConvolver();
+      convolver.buffer = cachedHallIR;
+      const wetGain = ctx.createGain();
+      wetGain.gain.value = 0.72;
+      preDelay.connect(convolver);
+      convolver.connect(wetGain);
+      return { input: preDelay, output: wetGain };
+    }
+
+    function playFeltPianoNote(ctx, dryBus, wetBus, freq, start, dur, vel = 0.22, pan = 0) {
+      const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (panner) panner.pan.setValueAtTime(pan, start);
+
+      // Warm fundamental + gentle FM hammer-felt overtone that decays smoothly
+      const carrier = ctx.createOscillator();
+      const mod = ctx.createOscillator();
+      const modGain = ctx.createGain();
+      const body = ctx.createOscillator();
+      const bodyGain = ctx.createGain();
+      const env = ctx.createGain();
+      const toneFilter = ctx.createBiquadFilter();
+
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(freq, start);
+
+      mod.type = 'sine';
+      mod.frequency.setValueAtTime(freq * 2.0, start);
+      modGain.gain.setValueAtTime(freq * 0.65, start);
+      modGain.gain.exponentialRampToValueAtTime(0.5, start + 0.22);
+
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(freq * 0.5, start);
+      bodyGain.gain.setValueAtTime(0.18, start);
+
+      toneFilter.type = 'lowpass';
+      toneFilter.frequency.setValueAtTime(Math.min(3200, freq * 5.2), start);
+      toneFilter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), start + dur * 0.75);
+
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(vel, start + 0.022); // Soft felt hammer attack
+      env.gain.exponentialRampToValueAtTime(vel * 0.42, start + 0.45);
+      env.gain.exponentialRampToValueAtTime(0.0003, start + dur);
+
+      mod.connect(modGain);
+      modGain.connect(carrier.frequency);
+      carrier.connect(toneFilter);
+      body.connect(bodyGain);
+      bodyGain.connect(toneFilter);
+      toneFilter.connect(env);
+
+      if (panner) {
+        env.connect(panner);
+        panner.connect(dryBus);
+        panner.connect(wetBus);
+      } else {
+        env.connect(dryBus);
+        env.connect(wetBus);
+      }
+
+      carrier.start(start); mod.start(start); body.start(start);
+      carrier.stop(start + dur + 0.08);
+      mod.stop(start + dur + 0.08);
+      body.stop(start + dur + 0.08);
+    }
+
+    // 10-Second "Idea -> Matter" Cinematic Felt-Piano & Warm Cello Hall Score
+    function playTenSecondIntroScore() {
+      if (!worldState.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const t0 = audioCtx.currentTime;
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, t0);
+        comp.ratio.setValueAtTime(3, t0);
+
+        const warmShelf = audioCtx.createBiquadFilter();
+        warmShelf.type = 'lowshelf';
+        warmShelf.frequency.setValueAtTime(180, t0);
+        warmShelf.gain.setValueAtTime(3.5, t0);
+
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.85, t0);
+        master.gain.setValueAtTime(0.85, t0 + 9.4);
+        master.gain.exponentialRampToValueAtTime(0.0008, t0 + 11.4);
+
+        const dryBus = audioCtx.createGain();
+        dryBus.gain.value = 0.48;
+        const hall = getWarmHallReverb(audioCtx, 3.8);
+
+        dryBus.connect(warmShelf);
+        hall.output.connect(warmShelf);
+        warmShelf.connect(comp);
+        comp.connect(master);
+        master.connect(audioCtx.destination);
+
+        // ACT I (0.0s -> 2.5s): Warm Room Tone (B1 Cello Sub) + Intimate Opening Felt-Piano Dyad (Bm9)
+        const subCello = audioCtx.createOscillator();
+        const subCello2 = audioCtx.createOscillator();
+        const subFilt = audioCtx.createBiquadFilter();
+        const subG = audioCtx.createGain();
+        subCello.type = 'sine';
+        subCello2.type = 'triangle';
+        subCello.frequency.setValueAtTime(61.74, t0);       // B1
+        subCello.frequency.setValueAtTime(49.00, t0 + 3.6); // G1
+        subCello.frequency.setValueAtTime(73.42, t0 + 5.5); // D2
+        subCello2.frequency.setValueAtTime(123.47, t0);
+        subCello2.frequency.setValueAtTime(98.00, t0 + 3.6);
+        subCello2.frequency.setValueAtTime(146.83, t0 + 5.5);
+        subFilt.type = 'lowpass';
+        subFilt.frequency.setValueAtTime(220, t0);
+        subFilt.frequency.exponentialRampToValueAtTime(420, t0 + 7.2);
+        subFilt.frequency.exponentialRampToValueAtTime(180, t0 + 10.2);
+        subG.gain.setValueAtTime(0.0005, t0);
+        subG.gain.linearRampToValueAtTime(0.28, t0 + 1.2);
+        subG.gain.setValueAtTime(0.32, t0 + 6.2);
+        subG.gain.exponentialRampToValueAtTime(0.0005, t0 + 10.6);
+        subCello.connect(subFilt); subCello2.connect(subFilt);
+        subFilt.connect(subG); subG.connect(dryBus); subG.connect(hall.input);
+        subCello.start(t0); subCello2.start(t0);
+        subCello.stop(t0 + 10.8); subCello2.stop(t0 + 10.8);
+
+        // Act I Opening Felt-Piano Notes (Wide, delicate, human spacing)
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 246.94, t0 + 0.35, 3.2, 0.24, -0.25); // B3
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 369.99, t0 + 1.25, 3.0, 0.20, 0.28);  // F#4
+
+        // ACT II (2.5s -> 5.5s): Expressive Felt-Piano Motif across Bm9 -> Gmaj7 (Synced to Software / Intelligence / Hardware)
+        const motif = [
+          { t: 2.50, f: 293.66, d: 2.6, v: 0.24, p: -0.35 }, // D4 (Software.)
+          { t: 2.95, f: 440.00, d: 2.4, v: 0.19, p: 0.15 },  // A4
+          { t: 3.45, f: 554.37, d: 2.5, v: 0.22, p: 0.38 },  // C#5 (Intelligence.)
+          { t: 3.95, f: 196.00, d: 3.0, v: 0.25, p: -0.22 }, // G3 (Gmaj7 shift)
+          { t: 4.35, f: 493.88, d: 2.5, v: 0.21, p: 0.22 },  // B4 (Hardware.)
+          { t: 4.85, f: 739.99, d: 2.8, v: 0.18, p: -0.30 }, // F#5
+          { t: 5.20, f: 587.33, d: 2.6, v: 0.20, p: 0.32 }   // D5
+        ];
+        motif.forEach((n) => playFeltPianoNote(audioCtx, dryBus, hall.input, n.f, t0 + n.t, n.d, n.v, n.p));
+
+        // ACT III (5.0s -> 6.4s): Soft Reverse-Air Swell Into Materialization (Zero Harsh Static)
+        const airLen = Math.floor(audioCtx.sampleRate * 2.4);
+        const airBuf = audioCtx.createBuffer(1, airLen, audioCtx.sampleRate);
+        const ad = airBuf.getChannelData(0);
+        let p0 = 0, p1 = 0, p2 = 0;
+        for (let i = 0; i < airLen; i++) {
+          const w = Math.random() * 2 - 1;
+          p0 = 0.997 * p0 + w * 0.029;
+          p1 = 0.985 * p1 + w * 0.032;
+          p2 = 0.950 * p2 + w * 0.048;
+          ad[i] = (p0 + p1 + p2) * 1.4; // Warm pink noise
+        }
+        const airSrc = audioCtx.createBufferSource();
+        airSrc.buffer = airBuf;
+        const airFilt = audioCtx.createBiquadFilter();
+        airFilt.type = 'bandpass';
+        airFilt.Q.setValueAtTime(1.4, t0 + 4.8);
+        airFilt.frequency.setValueAtTime(220, t0 + 4.8);
+        airFilt.frequency.exponentialRampToValueAtTime(1450, t0 + 5.85);
+        airFilt.frequency.exponentialRampToValueAtTime(340, t0 + 7.1);
+        const airG = audioCtx.createGain();
+        airG.gain.setValueAtTime(0.0005, t0 + 4.8);
+        airG.gain.linearRampToValueAtTime(0.24, t0 + 5.8);
+        airG.gain.exponentialRampToValueAtTime(0.0005, t0 + 7.15);
+        airSrc.connect(airFilt); airFilt.connect(airG);
+        airG.connect(hall.input);
+        airSrc.start(t0 + 4.8); airSrc.stop(t0 + 7.2);
+
+        // ACT III & IV (5.55s -> 10.6s): Lush Wide Stereo Dmaj9 Warm String Pad + Final Felt-Piano Resolution
+        const padFilt = audioCtx.createBiquadFilter();
+        padFilt.type = 'lowpass';
+        padFilt.Q.setValueAtTime(0.9, t0 + 5.5);
+        padFilt.frequency.setValueAtTime(320, t0 + 5.5);
+        padFilt.frequency.exponentialRampToValueAtTime(1650, t0 + 7.6);
+        padFilt.frequency.exponentialRampToValueAtTime(380, t0 + 10.4);
+        padFilt.connect(dryBus);
+        padFilt.connect(hall.input);
+
+        const dMaj9 = [146.83, 220.00, 277.18, 329.63, 369.99]; // D3 A3 C#4 E4 F#4
+        dMaj9.forEach((f, idx) => {
+          const oA = audioCtx.createOscillator();
+          const oB = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          oA.type = 'triangle';
+          oB.type = 'sine';
+          oA.frequency.setValueAtTime(f, t0 + 5.5);
+          oB.frequency.setValueAtTime(f * 1.0035, t0 + 5.5);
+          g.gain.setValueAtTime(0.0004, t0 + 5.5);
+          g.gain.linearRampToValueAtTime(0.11, t0 + 6.9 + idx * 0.08);
+          g.gain.setValueAtTime(0.10, t0 + 8.3);
+          g.gain.exponentialRampToValueAtTime(0.0003, t0 + 10.5);
+          oA.connect(g); oB.connect(g); g.connect(padFilt);
+          oA.start(t0 + 5.5); oB.start(t0 + 5.5);
+          oA.stop(t0 + 10.6); oB.stop(t0 + 10.6);
+        });
+
+        // Warm Tonic Felt-Piano Resolution Chord at 5.65s + Tender Final Harmonic at 8.15s
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 146.83, t0 + 5.62, 4.4, 0.28, -0.15); // D3
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 369.99, t0 + 5.72, 4.2, 0.22, 0.22);  // F#4
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 554.37, t0 + 5.84, 4.0, 0.19, -0.28); // C#5
+        playFeltPianoNote(audioCtx, dryBus, hall.input, 880.00, t0 + 8.15, 3.2, 0.14, 0.30);  // A5 gentle closing echo
+      } catch (e) {}
+    }
+
+    function initUnifiedWorld() {
+      if (typeof THREE === 'undefined') return;
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+      } catch (e) { return; }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const bgCol = new THREE.Color(CHAPTER_MOODS[0].bg);
+      const colA = new THREE.Color(CHAPTER_MOODS[0].a);
+      const colB = new THREE.Color(CHAPTER_MOODS[0].b);
+      scene.background = bgCol;
+      scene.fog = new THREE.FogExp2(bgCol.getHex(), 0.045);
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+      camera.position.set(0, 1.8, 14.5);
+
+      // 1. Central Evolving Sculptural Liquid-Glass Entity
+      const sculptUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uPulse: { value: 0 },
+        uChaos: { value: 0 },
+        uFlash: { value: 0 },
+        uReveal: { value: 2.0 },
+        uColorA: { value: colA.clone() },
+        uColorB: { value: colB.clone() },
+        uBg: { value: bgCol.clone() }
+      };
+      const sculptMesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.75, 48),
+        new THREE.ShaderMaterial({
+          vertexShader: SCULPT_VERT,
+          fragmentShader: SCULPT_FRAG,
+          uniforms: sculptUniforms,
+          transparent: true
+        })
+      );
+      sculptMesh.position.set(2.3, 0, 0);
+      scene.add(sculptMesh);
+
+      // 2. Dual Flowing Aurora Silk Ribbons in Deep Background
+      const silkUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uColorA: { value: colA.clone() },
+        uColorB: { value: colB.clone() },
+        uBg: { value: bgCol.clone() },
+        uAlpha: { value: 1.0 }
+      };
+      const silkMat = new THREE.ShaderMaterial({
+        vertexShader: SILK_VERT,
+        fragmentShader: SILK_FRAG,
+        uniforms: silkUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+      const silk1 = new THREE.Mesh(new THREE.PlaneGeometry(26, 10, 64, 24), silkMat);
+      silk1.position.set(0, 1.2, -7.5);
+      silk1.rotation.z = -0.22;
+      const silk2 = new THREE.Mesh(new THREE.PlaneGeometry(26, 10, 64, 24), silkMat);
+      silk2.position.set(0, -1.8, -9.5);
+      silk2.rotation.z = 0.26;
+      scene.add(silk1, silk2);
+
+      // 3. Soft Glowing Bokeh Light Field (360 circular shader orbs)
+      const BCOUNT = 360;
+      const bGeo = new THREE.BufferGeometry();
+      const bPos = new Float32Array(BCOUNT * 3);
+      const bScale = new Float32Array(BCOUNT);
+      const bPhase = new Float32Array(BCOUNT);
+      for (let i = 0; i < BCOUNT; i++) {
+        const r = 3.0 + Math.random() * 11.5;
+        const theta = Math.random() * Math.PI * 2;
+        const y = (Math.random() - 0.5) * 12.0;
+        bPos[i * 3] = Math.cos(theta) * r;
+        bPos[i * 3 + 1] = y;
+        bPos[i * 3 + 2] = Math.sin(theta) * r - 4.0;
+        bScale[i] = 0.6 + Math.random() * 2.2;
+        bPhase[i] = Math.random();
+      }
+      bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+      bGeo.setAttribute('aScale', new THREE.BufferAttribute(bScale, 1));
+      bGeo.setAttribute('aPhase', new THREE.BufferAttribute(bPhase, 1));
+
+      const bokehUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uPulse: { value: 0 },
+        uImplode: { value: 0 },
+        uColorA: { value: colA.clone() },
+        uColorB: { value: colB.clone() },
+        uAlpha: { value: 1.0 }
+      };
+      const bokeh = new THREE.Points(
+        bGeo,
+        new THREE.ShaderMaterial({
+          vertexShader: BOKEH_VERT,
+          fragmentShader: BOKEH_FRAG,
+          uniforms: bokehUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      scene.add(bokeh);
+
+      // 4A. Pixel-by-Pixel GLSL FBM Plasma Shockwave Plane (Faces Camera at Epicenter)
+      const shockUniforms = {
+        uProgress: { value: 0 },
+        uTime: { value: 0 },
+        uIntensity: { value: 0 }
+      };
+      const shockPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 24, 1, 1),
+        new THREE.ShaderMaterial({
+          vertexShader: SHOCK_VERT,
+          fragmentShader: SHOCK_FRAG,
+          uniforms: shockUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide
+        })
+      );
+      shockPlane.visible = false;
+      scene.add(shockPlane);
+
+      // 4B. Multi-Atom Subatomic Quantum Lattice (Central Heavy Nucleus + 6 Bonded Daughter Atoms + 400 Quark Sparks)
+      const atomCluster = new THREE.Group();
+      const nucleusGroup = new THREE.Group();
+      const pMatA = new THREE.MeshBasicMaterial({ color: 0x22D3EE });
+      const pMatB = new THREE.MeshBasicMaterial({ color: 0xFF3CAC });
+      const pMatC = new THREE.MeshBasicMaterial({ color: 0xFFF7ED });
+      const nucleonGeo = new THREE.SphereGeometry(0.11, 16, 16);
+
+      // Dense central nucleus (24 packed protons/neutrons)
+      for (let i = 0; i < 24; i++) {
+        const phi = Math.acos(1 - 2 * (i + 0.5) / 24);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        const nMesh = new THREE.Mesh(nucleonGeo, i % 3 === 0 ? pMatA : (i % 3 === 1 ? pMatB : pMatC));
+        const nr = i < 8 ? 0.14 : 0.30;
+        nMesh.position.set(Math.sin(phi) * Math.cos(theta) * nr, Math.cos(phi) * nr, Math.sin(phi) * Math.sin(theta) * nr);
+        nucleusGroup.add(nMesh);
+      }
+      atomCluster.add(nucleusGroup);
+
+      // 6 Precision Central Electron Shells + 12 Electrons
+      const electronOrbits = [];
+      for (let sIdx = 0; sIdx < 6; sIdx++) {
+        const orbitGrp = new THREE.Group();
+        const rad = 0.78 + sIdx * 0.34;
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(rad, 0.009, 10, 128),
+          new THREE.MeshBasicMaterial({
+            color: sIdx % 2 === 0 ? 0x22D3EE : 0xC084FC,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 12), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+        e1.position.set(rad, 0, 0);
+        const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), new THREE.MeshBasicMaterial({ color: 0xFDE047 }));
+        e2.position.set(-rad, 0, 0);
+        orbitGrp.add(ring, e1, e2);
+        orbitGrp.rotation.set(sIdx * 0.62, sIdx * 0.95, sIdx * 0.41);
+        atomCluster.add(orbitGrp);
+        electronOrbits.push({ grp: orbitGrp, spd: (sIdx % 2 === 0 ? 1 : -1) * (2.6 + sIdx * 0.55) });
+      }
+
+      // 6 Surrounding Bonded Daughter Atoms forming a 3D Molecular Crystal Lattice!
+      const bondDirs = [
+        [2.4, 0.7, 0.5], [-2.4, -0.6, 0.8], [0.5, 2.3, -0.7],
+        [-0.7, -2.3, -0.5], [0.6, -0.5, 2.5], [-0.5, 0.8, -2.4]
+      ];
+      const bondMat = new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending });
+      bondDirs.forEach(([bx, by, bz], idx) => {
+        const subAtom = new THREE.Group();
+        subAtom.position.set(bx, by, bz);
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), idx % 2 === 0 ? pMatA : pMatB);
+        const rA = new THREE.Mesh(
+          new THREE.TorusGeometry(0.55, 0.008, 8, 64),
+          new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+        );
+        const rB = new THREE.Mesh(
+          new THREE.TorusGeometry(0.55, 0.008, 8, 64),
+          new THREE.MeshBasicMaterial({ color: 0xFF3CAC, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+        );
+        rA.rotation.x = Math.PI / 3;
+        rB.rotation.y = Math.PI / 3;
+        subAtom.add(core, rA, rB);
+        atomCluster.add(subAtom);
+        electronOrbits.push({ grp: subAtom, spd: (idx % 2 === 0 ? 1 : -1) * 1.9 });
+
+        // Luminous covalent energy bond cylinder connecting center nucleus to daughter atom
+        const dist = Math.sqrt(bx * bx + by * by + bz * bz);
+        const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, dist, 8), bondMat);
+        bond.position.set(bx / 2, by / 2, bz / 2);
+        bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(bx, by, bz).normalize());
+        atomCluster.add(bond);
+      });
+
+      // 400 Buzzing Subatomic Quark-Gluon Sparks
+      const Q_COUNT = 400;
+      const qGeo = new THREE.BufferGeometry();
+      const qPos = new Float32Array(Q_COUNT * 3);
+      for (let i = 0; i < Q_COUNT; i++) {
+        const r = 0.5 + Math.random() * 3.4;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(Math.random() * 2 - 1);
+        qPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        qPos[i * 3 + 1] = r * Math.cos(ph);
+        qPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+      }
+      qGeo.setAttribute('position', new THREE.BufferAttribute(qPos, 3));
+      const quarkSparks = new THREE.Points(
+        qGeo,
+        new THREE.PointsMaterial({ color: 0xFDE047, size: 0.045, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      atomCluster.add(quarkSparks);
+      atomCluster.visible = false;
+      scene.add(atomCluster);
+
+      // 4C. 10,000-Star Photorealistic Barred Spiral Galaxy + Luminous Galactic Core Bulge
+      const GAL_COUNT = 10000;
+      const galGeo = new THREE.BufferGeometry();
+      const galPos = new Float32Array(GAL_COUNT * 3);
+      const galColors = new Float32Array(GAL_COUNT * 3);
+      const galSizes = new Float32Array(GAL_COUNT);
+      const galRadii = new Float32Array(GAL_COUNT);
+      const galAngles = new Float32Array(GAL_COUNT);
+      const galHeights = new Float32Array(GAL_COUNT);
+
+      const cCore = new THREE.Color('#FFFBF0');
+      const cGold = new THREE.Color('#FDE047');
+      const cRose = new THREE.Color('#FF3CAC');
+      const cCyan = new THREE.Color('#22D3EE');
+      const cViolet = new THREE.Color('#8B5CF6');
+
+      for (let i = 0; i < GAL_COUNT; i++) {
+        const i3 = i * 3;
+        const isBulge = i < 1600;
+        let radius, angle, height, rNorm;
+        if (isBulge) {
+          rNorm = Math.pow(Math.random(), 2.1) * 0.18;
+          radius = 0.05 + rNorm * 14.0;
+          angle = Math.random() * Math.PI * 2;
+          height = (Math.random() - 0.5) * (1.5 * (1 - rNorm * 4));
+        } else {
+          const arm = i % 5;
+          rNorm = Math.pow(Math.random(), 1.38);
+          radius = 0.55 + rNorm * 17.5;
+          const spin = radius * 0.54;
+          const scatter = (Math.random() - 0.5) * (0.28 + rNorm * 1.25);
+          angle = (arm / 5) * Math.PI * 2 + spin + scatter;
+          height = (Math.random() - 0.5) * (1.25 * Math.exp(-rNorm * 2.4) + 0.16);
+        }
+
+        galRadii[i] = radius;
+        galAngles[i] = angle;
+        galHeights[i] = height;
+        galSizes[i] = (0.28 + Math.pow(Math.random(), 2.4) * 2.35) * (1.3 - rNorm * 0.45);
+
+        const c = new THREE.Color();
+        if (rNorm < 0.15) c.copy(cCore).lerp(cGold, rNorm / 0.15);
+        else if (rNorm < 0.44) c.copy(cGold).lerp(cRose, (rNorm - 0.15) / 0.29);
+        else if (rNorm < 0.76) c.copy(cRose).lerp(cCyan, (rNorm - 0.44) / 0.32);
+        else c.copy(cCyan).lerp(cViolet, (rNorm - 0.76) / 0.24);
+
+        galColors[i3] = c.r; galColors[i3 + 1] = c.g; galColors[i3 + 2] = c.b;
+      }
+
+      galGeo.setAttribute('position', new THREE.BufferAttribute(galPos, 3));
+      galGeo.setAttribute('aColor', new THREE.BufferAttribute(galColors, 3));
+      galGeo.setAttribute('aSize', new THREE.BufferAttribute(galSizes, 1));
+      galGeo.setAttribute('aRadius', new THREE.BufferAttribute(galRadii, 1));
+      galGeo.setAttribute('aAngle', new THREE.BufferAttribute(galAngles, 1));
+      galGeo.setAttribute('aHeight', new THREE.BufferAttribute(galHeights, 1));
+
+      const galUniforms = {
+        uTime: { value: 0 },
+        uExpand: { value: 0.01 },
+        uSwirl: { value: 0 },
+        uAlpha: { value: 0 }
+      };
+      const galaxyPoints = new THREE.Points(
+        galGeo,
+        new THREE.ShaderMaterial({
+          vertexShader: GALAXY_VERT,
+          fragmentShader: GALAXY_FRAG,
+          uniforms: galUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      galaxyPoints.visible = false;
+      scene.add(galaxyPoints);
+
+      // Luminous Soft Galactic Core Halo (gives real Hubble volumetric core glow)
+      const galCoreCanvas = document.createElement('canvas');
+      galCoreCanvas.width = 256; galCoreCanvas.height = 256;
+      const gctx = galCoreCanvas.getContext('2d');
+      const gRad = gctx.createRadialGradient(128, 128, 4, 128, 128, 126);
+      gRad.addColorStop(0, 'rgba(255, 250, 235, 0.95)');
+      gRad.addColorStop(0.22, 'rgba(253, 224, 71, 0.55)');
+      gRad.addColorStop(0.55, 'rgba(139, 92, 246, 0.22)');
+      gRad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      gctx.fillStyle = gRad; gctx.fillRect(0, 0, 256, 256);
+      const galCoreMat = new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(galCoreCanvas),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const galCoreSprite = new THREE.Sprite(galCoreMat);
+      galCoreSprite.visible = false;
+      scene.add(galCoreSprite);
+
+      // 3 Thin Geometric Shockwave Equatorial Rings for 3D Depth Reference
+      const bbRings = [0xFFF7ED, 0x22D3EE, 0xFF3CAC].map((hex, idx) => {
+        const mesh = new THREE.Mesh(
+          new THREE.TorusGeometry(0.6, 0.022 - idx * 0.004, 12, 128),
+          new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending })
+        );
+        mesh.visible = false;
+        scene.add(mesh);
+        return mesh;
+      });
+
+      // 5. Second Colliding Cosmic Object (Rogue Molten Singularity + Corona Ring)
+      const colliderGroup = new THREE.Group();
+      const colliderCore = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.92, 5),
+        new THREE.MeshBasicMaterial({ color: 0xFF7B54, transparent: true, opacity: 0.96 })
+      );
+      const colliderWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.14, 1),
+        new THREE.MeshBasicMaterial({ color: 0xFDE047, wireframe: true, transparent: true, opacity: 0.65 })
+      );
+      const colliderHalo = new THREE.Mesh(
+        new THREE.TorusGeometry(1.42, 0.03, 10, 64),
+        new THREE.MeshBasicMaterial({ color: 0xFF3CAC, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending })
+      );
+      colliderHalo.rotation.x = Math.PI / 2.2;
+      colliderGroup.add(colliderCore, colliderWire, colliderHalo);
+      colliderGroup.visible = false;
+      scene.add(colliderGroup);
+
+      // 6. Hyper-Detailed 10-Second "Idea -> Matter" Architectural Genesis System
+      const introGroup = new THREE.Group();
+
+      // Origin Spark + Nested Octahedral Precision Reticle
+      const originSpark = new THREE.Mesh(
+        new THREE.SphereGeometry(0.10, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 1 })
+      );
+      const originReticle = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.38, 0),
+        new THREE.MeshBasicMaterial({ color: 0x22D3EE, wireframe: true, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending })
+      );
+
+      // Calibrated XYZ Architectural Drafting Axes with Millimeter Tick Marks
+      const axisMat = new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending });
+      const tickMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending });
+      const axesGroup = new THREE.Group();
+      axesGroup.add(
+        new THREE.Mesh(new THREE.BoxGeometry(12, 0.008, 0.008), axisMat),
+        new THREE.Mesh(new THREE.BoxGeometry(0.008, 12, 0.008), axisMat),
+        new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 12), axisMat)
+      );
+      for (let tIdx = -5; tIdx <= 5; tIdx++) {
+        if (tIdx === 0) continue;
+        const tx = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.14, 0.01), tickMat); tx.position.x = tIdx * 0.9;
+        const ty = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.01, 0.01), tickMat); ty.position.y = tIdx * 0.9;
+        const tz = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.14, 0.01), tickMat); tz.position.z = tIdx * 0.9;
+        axesGroup.add(tx, ty, tz);
+      }
+
+      // Spatial Architectural Floor Blueprint Grid
+      const introFloorGrid = new THREE.GridHelper(18, 28, 0x22D3EE, 0x1E293B);
+      introFloorGrid.position.y = -2.35;
+      introFloorGrid.material.transparent = true;
+      introFloorGrid.material.opacity = 0;
+
+      // Dual Nested Blueprint Wireframe Shells (Fine Inner Icosahedron + Outer Architectural Dodecahedron Cage)
+      const blueprintWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.80, 2),
+        new THREE.MeshBasicMaterial({ color: 0x22D3EE, wireframe: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending })
+      );
+      const blueprintOuter = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(2.22, 0),
+        new THREE.MeshBasicMaterial({ color: 0x8B5CF6, wireframe: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending })
+      );
+
+      // 12 Glowing Structural Anchor Nodes on the Outer Blueprint Shell
+      const anchorGroup = new THREE.Group();
+      const anchorGeo = new THREE.SphereGeometry(0.048, 12, 12);
+      const anchorMat = new THREE.MeshBasicMaterial({ color: 0xFFF7ED, transparent: true, opacity: 0 });
+      const phiG = (1 + Math.sqrt(5)) / 2;
+      const icoVerts = [
+        [-1, phiG, 0], [1, phiG, 0], [-1, -phiG, 0], [1, -phiG, 0],
+        [0, -1, phiG], [0, 1, phiG], [0, -1, -phiG], [0, 1, -phiG],
+        [phiG, 0, -1], [phiG, 0, 1], [-phiG, 0, -1], [-phiG, 0, 1]
+      ];
+      icoVerts.forEach(([vx, vy, vz]) => {
+        const v = new THREE.Vector3(vx, vy, vz).normalize().multiplyScalar(2.05);
+        const dot = new THREE.Mesh(anchorGeo, anchorMat);
+        dot.position.copy(v);
+        anchorGroup.add(dot);
+      });
+
+      // 5 Precision Meridian & Elevation CAD Rings
+      const cadRings = [
+        { r: 2.35, col: 0x22D3EE, rx: Math.PI / 2, ry: 0, y: 0 },
+        { r: 2.95, col: 0x8B5CF6, rx: Math.PI / 2, ry: 0, y: 0.65 },
+        { r: 2.95, col: 0x8B5CF6, rx: Math.PI / 2, ry: 0, y: -0.65 },
+        { r: 2.55, col: 0x38BDF8, rx: 0, ry: 0.4, y: 0 },
+        { r: 2.55, col: 0xEC4899, rx: 0, ry: -0.9, y: 0 }
+      ].map((cfg) => {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(cfg.r, 0.008, 10, 128),
+          new THREE.MeshBasicMaterial({ color: cfg.col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending })
+        );
+        ring.rotation.set(cfg.rx, cfg.ry, 0);
+        ring.position.y = cfg.y;
+        introGroup.add(ring);
+        return ring;
+      });
+
+      // Synchronized Horizontal 3D Laser Materialization Scan Ring (Tracks uReveal Pole-to-Pole!)
+      const scanRingMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
+      const introScanRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.018, 12, 128), scanRingMat);
+      introScanRing.rotation.x = Math.PI / 2;
+
+      // 1,200 Morphing Architectural Coordinate Particles (3D Cubic Lattice -> Geodesic Shell -> Expanding Stardust)
+      const IP_COUNT = 1200;
+      const ipGeo = new THREE.BufferGeometry();
+      const ipCur = new Float32Array(IP_COUNT * 3);
+      const ipCube = new Float32Array(IP_COUNT * 3);
+      const ipSphere = new Float32Array(IP_COUNT * 3);
+      const ipBurst = new Float32Array(IP_COUNT * 3);
+      const ipCol = new Float32Array(IP_COUNT * 3);
+      const ipPal = [new THREE.Color('#22D3EE'), new THREE.Color('#8B5CF6'), new THREE.Color('#FFFFFF'), new THREE.Color('#38BDF8')];
+
+      for (let i = 0; i < IP_COUNT; i++) {
+        const i3 = i * 3;
+        // Stage 1 Target: Crisp 3D Cubic Lattice (10 x 12 x 10 grid)
+        const gx = (i % 10) - 4.5;
+        const gy = (Math.floor(i / 10) % 12) - 5.5;
+        const gz = Math.floor(i / 120) - 4.5;
+        ipCube[i3] = gx * 0.62;
+        ipCube[i3 + 1] = gy * 0.48;
+        ipCube[i3 + 2] = gz * 0.62;
+
+        // Stage 2 Target: Precision Fibonacci Geodesic Sphere Shell
+        const yS = 1 - (i / (IP_COUNT - 1)) * 2;
+        const rS = Math.sqrt(Math.max(0, 1 - yS * yS));
+        const thS = Math.PI * (3 - Math.sqrt(5)) * i;
+        const shellR = 1.92 + (i % 3) * 0.14;
+        ipSphere[i3] = Math.cos(thS) * rS * shellR;
+        ipSphere[i3 + 1] = yS * shellR;
+        ipSphere[i3 + 2] = Math.sin(thS) * rS * shellR;
+
+        // Stage 3 Target: Wide Luminous Stardust Halo
+        const bR = 3.8 + Math.random() * 5.2;
+        ipBurst[i3] = Math.cos(thS) * rS * bR;
+        ipBurst[i3 + 1] = yS * bR * 0.7;
+        ipBurst[i3 + 2] = Math.sin(thS) * rS * bR;
+
+        ipCur[i3] = ipCube[i3]; ipCur[i3 + 1] = ipCube[i3 + 1]; ipCur[i3 + 2] = ipCube[i3 + 2];
+        const c = ipPal[i % ipPal.length];
+        ipCol[i3] = c.r; ipCol[i3 + 1] = c.g; ipCol[i3 + 2] = c.b;
+      }
+      ipGeo.setAttribute('position', new THREE.BufferAttribute(ipCur, 3));
+      ipGeo.setAttribute('color', new THREE.BufferAttribute(ipCol, 3));
+      const ipMat = new THREE.PointsMaterial({
+        size: 0.042,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const introCloud = new THREE.Points(ipGeo, ipMat);
+
+      introGroup.add(originSpark, originReticle, axesGroup, introFloorGrid, blueprintWire, blueprintOuter, anchorGroup, introScanRing, introCloud);
+      introGroup.visible = false;
+      scene.add(introGroup);
+
+      // 7. Living 3D Architectural Astrolabe Halo for the Opening Title Frame
+      const slateHalo = new THREE.Group();
+      const haloRings = [
+        { r: 2.35, tube: 0.008, color: 0x22D3EE, op: 0.55, rx: 0.55, ry: 0.2 },
+        { r: 2.85, tube: 0.007, color: 0x8B5CF6, op: 0.45, rx: -0.45, ry: 0.65 },
+        { r: 3.45, tube: 0.006, color: 0x38BDF8, op: 0.30, rx: 1.15, ry: -0.35 }
+      ].map((cfg) => {
+        const m = new THREE.Mesh(
+          new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 128),
+          new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.op, blending: THREE.AdditiveBlending })
+        );
+        m.rotation.set(cfg.rx, cfg.ry, 0);
+        slateHalo.add(m);
+        return m;
+      });
+      const haloWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.95, 1),
+        new THREE.MeshBasicMaterial({ color: 0x22D3EE, wireframe: true, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending })
+      );
+      slateHalo.add(haloWire);
+      slateHalo.position.set(0, 0, -0.5);
+      scene.add(slateHalo);
+
+      window.addEventListener('mousemove', (e) => {
+        worldState.mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        worldState.mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const targetBg = new THREE.Color();
+      const targetA = new THREE.Color();
+      const targetB = new THREE.Color();
+      let cssSyncCounter = 0;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isPageHidden = false;
+      document.addEventListener('visibilitychange', () => { isPageHidden = document.hidden; });
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (isPageHidden) return;
+        const motionScale = prefersReducedMotion ? 0.15 : 1.0;
+        const t = now * 0.001 * motionScale;
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        worldState.scroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        worldState.smoothScroll += (worldState.scroll - worldState.smoothScroll) * 0.06;
+        worldState.smoothMouseX += (worldState.mouseX - worldState.smoothMouseX) * 0.05;
+        worldState.smoothMouseY += (worldState.mouseY - worldState.smoothMouseY) * 0.05;
+        worldState.pulse *= 0.93;
+
+        const s = worldState.smoothScroll;
+        const scrollBar = document.getElementById('scroll-line');
+        if (scrollBar) scrollBar.style.width = `${s * 100}%`;
+
+        // Smooth chromatic blending across 5 chapters (or hovered project mood)
+        const scaled = s * (CHAPTER_MOODS.length - 1);
+        const idxA = Math.min(CHAPTER_MOODS.length - 2, Math.floor(scaled));
+        const idxB = idxA + 1;
+        const frac = scaled - idxA;
+
+        targetBg.set(CHAPTER_MOODS[idxA].bg).lerp(new THREE.Color(CHAPTER_MOODS[idxB].bg), frac);
+        if (worldState.overrideMood && s > 0.14 && s < 0.62) {
+          targetA.set(worldState.overrideMood[0]);
+          targetB.set(worldState.overrideMood[1]);
+        } else {
+          targetA.set(CHAPTER_MOODS[idxA].a).lerp(new THREE.Color(CHAPTER_MOODS[idxB].a), frac);
+          targetB.set(CHAPTER_MOODS[idxA].b).lerp(new THREE.Color(CHAPTER_MOODS[idxB].b), frac);
+        }
+
+        bgCol.lerp(targetBg, 0.05);
+        colA.lerp(targetA, 0.05);
+        colB.lerp(targetB, 0.05);
+
+        scene.background.copy(bgCol);
+        scene.fog.color.copy(bgCol);
+
+        // Sync CSS variables smoothly ~12x/sec so UI text, borders, and CTAs melt into the 3D world
+        cssSyncCounter++;
+        if (cssSyncCounter % 5 === 0) {
+          document.documentElement.style.setProperty('--accent-a', '#' + colA.getHexString());
+          document.documentElement.style.setProperty('--accent-b', '#' + colB.getHexString());
+        }
+
+        // Update all unified shader uniforms
+        sculptUniforms.uTime.value = t;
+        sculptUniforms.uScroll.value = s;
+        sculptUniforms.uPulse.value = worldState.pulse;
+        sculptUniforms.uColorA.value.copy(colA);
+        sculptUniforms.uColorB.value.copy(colB);
+        sculptUniforms.uBg.value.copy(bgCol);
+
+        silkUniforms.uTime.value = t;
+        silkUniforms.uScroll.value = s;
+        silkUniforms.uColorA.value.copy(colA);
+        silkUniforms.uColorB.value.copy(colB);
+
+        bokehUniforms.uTime.value = t;
+        bokehUniforms.uScroll.value = s;
+        bokehUniforms.uPulse.value = worldState.pulse;
+        bokehUniforms.uColorA.value.copy(colA);
+        bokehUniforms.uColorB.value.copy(colB);
+
+        // Base resting sculptural targets (returned to seamlessly after Big Bang)
+        const isWide = window.innerWidth >= 1024;
+        const baseX = isWide ? (2.35 * Math.cos(s * Math.PI * 1.65)) : (0.7 * Math.cos(s * Math.PI * 1.4));
+        const baseY = Math.sin(s * Math.PI * 2.0) * 0.75;
+        const baseZ = -s * 2.2;
+        const baseScale = 1.0 + s * 0.45 + worldState.pulse * 0.14;
+
+        let targetX = baseX;
+        let targetY = baseY;
+        let targetZ = baseZ;
+        let targetScale = baseScale;
+        let extraSpinY = 0;
+        let extraSpinX = 0;
+        let extraSpinZ = 0;
+        let targetCamX = worldState.smoothMouseX * 0.55;
+        let targetCamY = -worldState.smoothMouseY * 0.4;
+        let targetCamZ = 7.5;
+        let revealVal = 2.0;
+        let silkAlphaVal = 1.0;
+        let bokehAlphaVal = 1.0;
+        let targetLookZ = -1.5;
+        let camShakeX = 0;
+        let camShakeY = 0;
+        let flashVal = 0;
+        let chaosVal = 0;
+        let implodeVal = 0;
+
+        // 10-Second One-Shot "Idea -> Matter" Film Choreography
+        if (!worldState.entered && !worldState.introActive) {
+          // Opening Title Frame: crystal-clear living 3D astrolabe + aurora silk + bokeh
+          revealVal = -1.5;
+          silkAlphaVal = 0.92;
+          bokehAlphaVal = 0.90;
+          introGroup.visible = false;
+          slateHalo.visible = true;
+          slateHalo.rotation.y = t * 0.12 + worldState.smoothMouseX * 0.35;
+          slateHalo.rotation.x = Math.sin(t * 0.25) * 0.12 + worldState.smoothMouseY * 0.25;
+          haloRings[0].rotation.z = t * 0.18;
+          haloRings[1].rotation.z = -t * 0.14;
+          haloRings[2].rotation.z = t * 0.10;
+          haloWire.rotation.y = -t * 0.08;
+        } else {
+          slateHalo.visible = false;
+        }
+        if (false) {
+        } else if (worldState.introActive) {
+          const el = (now - worldState.introStart) * 0.001;
+          const capEl = document.getElementById('intro-caption');
+          const barEl = document.getElementById('intro-timeline-bar');
+          const actEl = document.getElementById('intro-act-label');
+          const tcEl = document.getElementById('intro-timecode');
+          if (barEl) barEl.style.width = `${Math.min(100, (el / 10.0) * 100)}%`;
+          if (tcEl) tcEl.textContent = `00:${el.toFixed(1).padStart(4, '0')} / 00:10.0`;
+
+          if (el >= 10.0) {
+            worldState.introActive = false;
+            worldState.entered = true;
+            introGroup.visible = false;
+            document.body.classList.remove('intro-playing', 'gate-locked');
+            const hud = document.getElementById('intro-film-hud');
+            if (hud) hud.classList.remove('is-visible');
+          } else {
+            introGroup.visible = true;
+            const ipArr = ipGeo.attributes.position.array;
+
+            // ACT I (0.0s -> 2.5s): ORIGIN SPARK + CALIBRATED XYZ AXES + CAD FLOOR GRID + 1,200 CUBIC LATTICE POINTS
+            if (el < 2.5) {
+              const p = el / 2.5;
+              const ease = 1 - Math.pow(1 - p, 3);
+              if (actEl) actEl.textContent = 'ACT I · ORIGIN COORDINATE';
+
+              originSpark.visible = true;
+              originSpark.scale.setScalar(0.55 + Math.sin(el * 7.5) * 0.25 + ease * 0.45);
+              originSpark.material.opacity = 1;
+              originReticle.visible = true;
+              originReticle.scale.setScalar(0.2 + ease * 1.15);
+              originReticle.rotation.y = el * 1.4;
+              originReticle.rotation.x = el * 0.9;
+              originReticle.material.opacity = 0.78 * ease;
+
+              axesGroup.scale.setScalar(Math.max(0.001, ease));
+              axisMat.opacity = 0.58 * ease;
+              tickMat.opacity = 0.45 * ease;
+
+              introFloorGrid.material.opacity = ease * 0.28;
+              introFloorGrid.scale.setScalar(0.35 + ease * 0.65);
+
+              // Materialize 1,200 cubic coordinate lattice nodes
+              ipMat.opacity = ease * 0.75;
+              for (let i = 0; i < IP_COUNT; i++) {
+                const i3 = i * 3;
+                ipArr[i3] = ipCube[i3] * (0.25 + 0.75 * ease);
+                ipArr[i3 + 1] = ipCube[i3 + 1] * (0.25 + 0.75 * ease);
+                ipArr[i3 + 2] = ipCube[i3 + 2] * (0.25 + 0.75 * ease);
+              }
+              ipGeo.attributes.position.needsUpdate = true;
+              introCloud.rotation.y = el * 0.12;
+
+              blueprintWire.material.opacity = 0;
+              blueprintOuter.material.opacity = 0;
+              anchorMat.opacity = 0;
+              scanRingMat.opacity = 0;
+              cadRings.forEach((r) => { r.material.opacity = 0; });
+
+              revealVal = -1.5; silkAlphaVal = 0.05 * ease; bokehAlphaVal = 0.08 * ease;
+              targetX = 0; targetY = 0; targetZ = 0; targetScale = 1.0;
+              targetCamX = Math.sin(p * 0.5) * 1.4;
+              targetCamY = 0.65 - p * 0.2;
+              targetCamZ = 6.8 - ease * 0.8;
+              targetLookZ = 0;
+
+              if (capEl) {
+                capEl.textContent = 'Every system begins as a single idea.';
+                capEl.style.opacity = String(Math.min(1, p * 2.5) * (p > 0.85 ? (1 - p) / 0.15 : 1));
+                capEl.style.transform = 'translateY(0)';
+              }
+            }
+            // ACT II (2.5s -> 5.5s): LATTICE MORPHS INTO GEODESIC BLUEPRINT + DUAL SHELLS + 5 MERIDIANS + ANCHORS
+            else if (el < 5.5) {
+              const p = (el - 2.5) / 3.0;
+              const ease = p * p * (3 - 2 * p);
+              if (actEl) actEl.textContent = 'ACT II · ARCHITECTURAL BLUEPRINT';
+
+              originSpark.material.opacity = Math.max(0, 1 - p * 2.8);
+              originReticle.material.opacity = Math.max(0, 0.78 * (1 - p * 1.8));
+              axisMat.opacity = 0.58 * (1 - p * 0.45);
+              tickMat.opacity = 0.45 * (1 - p * 0.5);
+              introFloorGrid.material.opacity = 0.28 * (1 - p * 0.35);
+
+              // Smoothly morph all 1,200 points from Cubic Lattice -> Precision Geodesic Sphere!
+              ipMat.opacity = 0.82;
+              for (let i = 0; i < IP_COUNT; i++) {
+                const i3 = i * 3;
+                ipArr[i3] = ipCube[i3] + (ipSphere[i3] - ipCube[i3]) * ease;
+                ipArr[i3 + 1] = ipCube[i3 + 1] + (ipSphere[i3 + 1] - ipCube[i3 + 1]) * ease;
+                ipArr[i3 + 2] = ipCube[i3 + 2] + (ipSphere[i3 + 2] - ipCube[i3 + 2]) * ease;
+              }
+              ipGeo.attributes.position.needsUpdate = true;
+              introCloud.rotation.y = el * 0.32;
+
+              // Unfold dual counter-rotating wireframe shells & 12 anchor nodes
+              blueprintWire.scale.setScalar(0.3 + ease * 0.72);
+              blueprintWire.rotation.y = el * 0.48;
+              blueprintWire.rotation.x = el * 0.24;
+              blueprintWire.material.opacity = Math.min(0.72, p * 1.5);
+
+              blueprintOuter.scale.setScalar(0.4 + ease * 0.65);
+              blueprintOuter.rotation.y = -el * 0.32;
+              blueprintOuter.rotation.z = el * 0.18;
+              blueprintOuter.material.opacity = Math.min(0.45, Math.max(0, (p - 0.15) * 1.2));
+
+              anchorGroup.rotation.y = el * 0.48;
+              anchorGroup.rotation.x = el * 0.24;
+              anchorMat.opacity = Math.min(0.95, Math.max(0, (p - 0.2) * 1.5));
+
+              cadRings.forEach((r, idx) => {
+                const rp = Math.max(0, Math.min(1, (p - idx * 0.1) * 1.6));
+                r.scale.setScalar(0.25 + rp * 0.8);
+                r.material.opacity = rp * 0.42;
+                r.rotation.z = el * (idx % 2 === 0 ? 0.28 : -0.22);
+              });
+              scanRingMat.opacity = 0;
+
+              revealVal = -1.5; silkAlphaVal = 0.05 + ease * 0.25; bokehAlphaVal = 0.08 + ease * 0.32;
+              targetX = 0; targetY = 0; targetZ = 0; targetScale = 1.0;
+
+              // Sweeping 3/4 architectural crane orbit around the unfolding blueprint
+              const orb = 0.5 + p * 1.55;
+              targetCamX = Math.sin(orb) * 4.4;
+              targetCamY = 0.5 + Math.sin(p * Math.PI) * 2.4;
+              targetCamZ = 6.0 + p * 1.3;
+              targetLookZ = 0;
+
+              if (capEl) {
+                const word = p < 0.33 ? 'Software.' : (p < 0.66 ? 'Intelligence.' : 'Hardware.');
+                capEl.textContent = word;
+                const localP = (p * 3) % 1;
+                capEl.style.opacity = String(Math.sin(localP * Math.PI));
+              }
+            }
+            // ACT III (5.5s -> 8.2s): 3D LASER SCAN RING + GLSL POLE-TO-POLE MATERIALIZATION + STARDUST BURST
+            else if (el < 8.2) {
+              const p = (el - 5.5) / 2.7;
+              const ease = p * p * (3 - 2 * p);
+              if (actEl) actEl.textContent = 'ACT III · MATERIALIZATION';
+
+              originSpark.visible = false;
+              originReticle.visible = false;
+              axisMat.opacity = Math.max(0, 0.32 * (1 - p * 1.6));
+              tickMat.opacity = Math.max(0, 0.22 * (1 - p * 1.8));
+              introFloorGrid.material.opacity = Math.max(0, 0.18 * (1 - ease));
+
+              blueprintWire.rotation.y = el * 0.48;
+              blueprintWire.rotation.x = el * 0.24;
+              blueprintWire.material.opacity = Math.max(0, 0.72 * (1 - ease * 1.15));
+              blueprintOuter.rotation.y = -el * 0.32;
+              blueprintOuter.material.opacity = Math.max(0, 0.45 * (1 - ease * 1.2));
+              anchorMat.opacity = Math.max(0, 0.95 * (1 - ease * 1.25));
+              cadRings.forEach((r) => { r.material.opacity = Math.max(0, 0.42 * (1 - ease)); });
+
+              // Synchronized 3D Laser Scan Ring sweeping from top pole (+2.0) to bottom pole (-2.0)!
+              introScanRing.position.y = 2.05 - ease * 4.1;
+              const ringRadiusScale = Math.sqrt(Math.max(0.05, 1.0 - Math.pow((introScanRing.position.y / 2.15), 2))) * 1.08;
+              introScanRing.scale.setScalar(ringRadiusScale);
+              scanRingMat.opacity = Math.sin(p * Math.PI) * 0.95;
+
+              // Morph the 1,200 blueprint points outward into luminous stardust as the scan passes!
+              ipMat.opacity = 0.85 * (1 - ease * 0.75);
+              for (let i = 0; i < IP_COUNT; i++) {
+                const i3 = i * 3;
+                ipArr[i3] = ipSphere[i3] + (ipBurst[i3] - ipSphere[i3]) * ease;
+                ipArr[i3 + 1] = ipSphere[i3 + 1] + (ipBurst[i3 + 1] - ipSphere[i3 + 1]) * ease;
+                ipArr[i3 + 2] = ipSphere[i3 + 2] + (ipBurst[i3 + 2] - ipSphere[i3 + 2]) * ease;
+              }
+              ipGeo.attributes.position.needsUpdate = true;
+              introCloud.rotation.y = el * 0.38;
+
+              // Sweep Codrops GLSL dissolve frontier from -1.15 -> +1.35!
+              revealVal = -1.15 + ease * 2.55;
+              silkAlphaVal = 0.30 + ease * 0.70;
+              bokehAlphaVal = 0.40 + ease * 0.60;
+              targetX = 0; targetY = 0; targetZ = 0; targetScale = 1.0;
+
+              const orb = 2.05 * (1 - ease);
+              targetCamX = Math.sin(orb) * 4.2;
+              targetCamY = 0.45 * (1 - ease);
+              targetCamZ = 7.3 + ease * 0.7;
+              targetLookZ = -ease * 0.6;
+
+              if (capEl) {
+                capEl.textContent = 'From an idea. To something real.';
+                capEl.style.opacity = String(Math.sin(Math.min(1, p) * Math.PI));
+              }
+            }
+            // ACT IV (8.2s -> 10.0s): SEAMLESS ZERO-CUT HANDOFF INTO LIVE HERO
+            else {
+              const p = (el - 8.2) / 1.8;
+              const ease = p * p * (3 - 2 * p);
+              if (actEl) actEl.textContent = 'ACT IV · CONVERGENCE';
+              introGroup.visible = false;
+              revealVal = 2.0;
+              silkAlphaVal = 1.0;
+              bokehAlphaVal = 1.0;
+              targetX = baseX * ease;
+              targetY = baseY * ease;
+              targetZ = baseZ * ease;
+              targetScale = 1.0 + (baseScale - 1.0) * ease;
+              targetCamX = worldState.smoothMouseX * 0.55 * ease;
+              targetCamY = -worldState.smoothMouseY * 0.4 * ease;
+              targetCamZ = 8.0 - 0.5 * ease;
+              targetLookZ = -0.6 - 0.9 * ease;
+              if (capEl) capEl.style.opacity = '0';
+              if (p > 0.22) {
+                document.body.classList.remove('intro-playing', 'gate-locked');
+              }
+            }
+          }
+        }
+
+        if (worldState.bigBangActive) {
+          const elapsed = (now - worldState.bigBangStart) * 0.001;
+          const dur = worldState.bigBangDuration; // 8.8s
+
+          if (elapsed >= dur) {
+            worldState.bigBangActive = false;
+            shockPlane.visible = false;
+            atomCluster.visible = false;
+            galaxyPoints.visible = false;
+            colliderGroup.visible = false;
+            bbRings.forEach((r) => { r.visible = false; });
+            const btnLabel = document.getElementById('disturb-btn-label');
+            if (btnLabel) btnLabel.textContent = 'Disturb Surface';
+            galCoreSprite.visible = false;
+            document.body.classList.remove('cinema-bigbang');
+            const pBtn = document.getElementById('pulse-world-btn');
+            if (pBtn) pBtn.classList.remove('is-running');
+          } else {
+            const scaleEl = document.getElementById('bb-scale-label');
+            const phaseEl = document.getElementById('bb-phase-label');
+            // ACT 1 (0.0s - 1.5s): Binary Spiral In-Fall of Two Cosmic Bodies
+            if (elapsed < 1.5) {
+              if (scaleEl) scaleEl.textContent = '10⁰ m · SINGULARITY APPROACH';
+              if (phaseEl) phaseEl.textContent = 'BINARY GRAVITATIONAL COLLAPSE';
+              galCoreSprite.visible = false;
+              const p = elapsed / 1.5;
+              const accel = p * p;
+              const spiralTheta = p * Math.PI * 2.3;
+              const orbitR = (1 - accel) * 4.2;
+
+              targetX = Math.cos(spiralTheta) * orbitR * 0.72;
+              targetY = 0;
+              targetZ = Math.sin(spiralTheta) * orbitR * 0.72;
+              targetScale = baseScale * (1 - accel * 0.72);
+              extraSpinY = accel * 15.0;
+              extraSpinX = accel * 9.0;
+
+              colliderGroup.visible = true;
+              colliderGroup.position.set(
+                -Math.cos(spiralTheta) * (orbitR * 1.45 + (1 - p) * 3.5),
+                (1 - p) * 2.2,
+                -Math.sin(spiralTheta) * (orbitR * 1.45) - (1 - p) * 2.0
+              );
+              colliderGroup.scale.setScalar(0.55 + p * 0.65);
+              colliderGroup.rotation.y = elapsed * 5.2;
+              colliderGroup.rotation.x = elapsed * 3.9;
+
+              flashVal = Math.pow(p, 3) * 0.98;
+              chaosVal = accel * 1.15;
+              implodeVal = accel * 0.94;
+
+              targetCamX = Math.sin(p * 1.0) * 2.2;
+              targetCamY = 0.8 + p * 2.4;
+              targetCamZ = 7.5 - p * 2.4; // Pulls IN tightly toward the collision point!
+              targetLookZ = 0;
+
+              shockPlane.visible = false;
+              atomCluster.visible = false;
+              galaxyPoints.visible = false;
+              bbRings.forEach((r) => { r.visible = false; });
+            }
+            // ACT 2 (1.5s - 3.9s): PIXEL-BY-PIXEL PLASMA SHOCKWAVE + MULTI-ATOM QUANTUM LATTICE
+            else if (elapsed < 3.9) {
+              if (scaleEl) scaleEl.textContent = elapsed < 2.2 ? '10⁻¹⁵ m · QUARK-GLUON SHOCKWAVE' : '10⁻¹⁰ m · ATOMIC NUCLEOSYNTHESIS';
+              if (phaseEl) phaseEl.textContent = elapsed < 2.2 ? 'PLASMA DETONATION' : 'SUBATOMIC LATTICE FORMATION';
+              quarkSparks.rotation.y = elapsed * 2.4;
+              galCoreSprite.visible = true;
+              galCoreSprite.scale.setScalar(2.5 + ((elapsed - 1.5) / 2.4) * 5.0);
+              galCoreMat.opacity = 0.85;
+              const p = (elapsed - 1.5) / 2.4;
+              const boom = 1 - Math.pow(1 - p, 3);
+              colliderGroup.visible = false;
+
+              // Main sculpture dissolves briefly into the blinding quantum atom core
+              targetX = 0; targetY = 0; targetZ = 0;
+              targetScale = 0.08 + p * 0.25;
+              flashVal = Math.max(0, 1.0 - p * 2.2);
+              chaosVal = 1.4;
+              implodeVal = Math.max(0, 1 - p * 4.0);
+
+              // Pixel-by-Pixel FBM Plasma Shockwave blasting right across the screen!
+              shockPlane.visible = true;
+              shockPlane.position.set(0, 0, 0);
+              shockPlane.lookAt(camera.position);
+              shockUniforms.uProgress.value = p;
+              shockUniforms.uTime.value = t;
+              shockUniforms.uIntensity.value = Math.min(1.0, p * 6.0) * (1.0 - p * 0.35);
+
+              // Subatomic Quantum Nucleus & 6 Electron Shells snap into existence at Macro Zoom!
+              atomCluster.visible = true;
+              const atomScale = 0.15 + boom * 1.25;
+              atomCluster.scale.setScalar(atomScale);
+              nucleusGroup.rotation.y = elapsed * 4.5;
+              nucleusGroup.rotation.x = elapsed * 3.1;
+              electronOrbits.forEach((o) => {
+                o.grp.rotation.z += o.spd * 0.032;
+                o.grp.rotation.y += o.spd * 0.012;
+              });
+
+              // Early 6,000-star field begins igniting from the quantum core
+              galaxyPoints.visible = true;
+              galUniforms.uTime.value = t;
+              galUniforms.uExpand.value = 0.04 + Math.pow(p, 1.8) * 0.38;
+              galUniforms.uSwirl.value = p * 1.6;
+              galUniforms.uAlpha.value = Math.min(0.95, p * 1.4);
+
+              // Tight macro camera orbits the newly born atom, then begins lifting upward
+              const orb = 1.0 + p * 1.2;
+              targetCamX = Math.sin(orb) * (2.6 + p * 2.8);
+              targetCamY = 1.8 + p * 3.8;
+              targetCamZ = 4.2 + p * 4.2;
+              targetLookZ = 0;
+
+              const shake = Math.max(0, (1 - p * 1.6)) * 0.28;
+              camShakeX = Math.sin(elapsed * 62.0) * shake;
+              camShakeY = Math.cos(elapsed * 54.0) * shake;
+
+              bbRings.forEach((r, idx) => {
+                r.visible = true;
+                const rp = Math.max(0, p - idx * 0.09);
+                r.scale.setScalar(0.4 + rp * (20 + idx * 6));
+                r.rotation.x = Math.PI / 2 + (idx - 1) * 0.22;
+                r.rotation.z = elapsed * (idx % 2 === 0 ? 1.2 : -1.0);
+                r.material.opacity = Math.max(0, (1 - rp) * 0.85);
+              });
+            }
+            // ACT 3 (3.9s - 7.4s): POWERS-OF-TEN COSMIC ZOOM-OUT (10,000-Star Hubble Spiral Galaxy Vista!)
+            else if (elapsed < 7.4) {
+              if (scaleEl) scaleEl.textContent = elapsed < 5.3 ? '10¹² m · STELLAR IGNITION' : '10²¹ m · GALACTIC EVOLUTION';
+              if (phaseEl) phaseEl.textContent = '10,000-STAR SPIRAL COSMOS';
+              galCoreSprite.visible = true;
+              galCoreSprite.scale.setScalar(7.5 + ((elapsed - 3.9) / 3.5) * 4.5);
+              galCoreMat.opacity = Math.max(0, 0.85 - Math.max(0, ((elapsed - 3.9) / 3.5) - 0.72) * 2.0);
+              const p = (elapsed - 3.9) / 3.5;
+              const smooth = p * p * (3 - 2 * p);
+              colliderGroup.visible = false;
+              shockPlane.visible = false;
+
+              // Subatomic atom shrinks away into the galactic core as camera zooms out to massive cosmic scale!
+              atomCluster.visible = p < 0.45;
+              atomCluster.scale.setScalar(Math.max(0.01, 1.4 * (1 - p * 2.3)));
+              electronOrbits.forEach((o) => { o.grp.rotation.z += o.spd * 0.03; });
+
+              // Main sculpture re-condenses majestically at galactic center
+              targetX = baseX * smooth * 0.25;
+              targetY = baseY * smooth * 0.2;
+              targetZ = 0;
+              targetScale = 0.33 + smooth * 1.25;
+              extraSpinY = 18.0 + smooth * 14.0;
+              extraSpinX = 10.0 + smooth * 6.0;
+              chaosVal = (1 - smooth) * 0.9;
+
+              // Massive 6,000-star GPU galaxy blooms to full 28-unit cosmic span!
+              galaxyPoints.visible = true;
+              galUniforms.uTime.value = t;
+              galUniforms.uExpand.value = 0.42 + smooth * 0.92;
+              galUniforms.uSwirl.value = 1.6 + smooth * 4.4;
+              galUniforms.uAlpha.value = 0.98 - Math.max(0, p - 0.72) * 1.2;
+
+              // Sweeping High Upper-View Cosmic Camera Crane (looks straight down across the entire galaxy!)
+              const orb = 2.2 + smooth * 1.25;
+              targetCamX = Math.sin(orb) * (5.4 + smooth * 3.8);
+              targetCamY = 5.6 + Math.sin(smooth * Math.PI * 0.85) * 6.4;
+              targetCamZ = 8.4 + Math.sin(smooth * Math.PI * 0.85) * 9.8;
+              targetLookZ = 0;
+
+              bbRings.forEach((r) => { r.material.opacity *= 0.9; });
+            }
+            // ACT 4 (7.4s - 9.5s): Smooth Swoop Back to Eye-Level Hero & Exact Resting Position
+            else {
+              if (scaleEl) scaleEl.textContent = 'RETURNING TO ORIGIN';
+              if (phaseEl) phaseEl.textContent = 'EQUILIBRIUM';
+              const rEase = (elapsed - 7.4) / (dur - 7.4);
+              galCoreMat.opacity = Math.max(0, 0.45 * (1 - rEase));
+              if (rEase > 0.65) document.body.classList.remove('cinema-bigbang');
+              const p = (elapsed - 7.4) / (dur - 7.4);
+              const ease = p * p * (3 - 2 * p);
+              colliderGroup.visible = false;
+              shockPlane.visible = false;
+              atomCluster.visible = false;
+              bbRings.forEach((r) => { r.visible = false; });
+
+              targetX = baseX * (0.25 + 0.75 * ease);
+              targetY = baseY * (0.2 + 0.8 * ease);
+              targetZ = baseZ * ease;
+              targetScale = 1.58 + (baseScale - 1.58) * ease;
+              extraSpinY = 32.0 * (1 - ease);
+              extraSpinX = 16.0 * (1 - ease);
+
+              galaxyPoints.visible = true;
+              galUniforms.uTime.value = t;
+              galUniforms.uExpand.value = 1.34 + ease * 0.25;
+              galUniforms.uSwirl.value = 6.0 + ease * 1.2;
+              galUniforms.uAlpha.value = Math.max(0, 0.65 * (1 - ease));
+
+              targetCamX = (worldState.smoothMouseX * 0.55) * ease;
+              targetCamY = 7.2 * (1 - ease) + (-worldState.smoothMouseY * 0.4) * ease;
+              targetCamZ = 12.8 * (1 - ease) + 7.5 * ease;
+              targetLookZ = -1.5 * ease;
+            }
+          }
+        }
+
+        sculptUniforms.uFlash.value = flashVal;
+        sculptUniforms.uReveal.value = revealVal;
+        silkUniforms.uAlpha.value = silkAlphaVal;
+        bokehUniforms.uAlpha.value = bokehAlphaVal;
+        sculptUniforms.uChaos.value = chaosVal;
+        bokehUniforms.uImplode.value = implodeVal;
+
+        const lerpRate = worldState.bigBangActive ? 0.14 : 0.06;
+        sculptMesh.position.x += (targetX - sculptMesh.position.x) * lerpRate;
+        sculptMesh.position.y += (targetY - sculptMesh.position.y) * lerpRate;
+        sculptMesh.position.z += (targetZ - sculptMesh.position.z) * lerpRate;
+        sculptMesh.scale.x += (targetScale - sculptMesh.scale.x) * lerpRate;
+        sculptMesh.scale.y = sculptMesh.scale.x;
+        sculptMesh.scale.z = sculptMesh.scale.x;
+        sculptMesh.rotation.y = t * 0.14 + s * 2.4 + worldState.smoothMouseX * 0.45 + extraSpinY;
+        sculptMesh.rotation.x = t * 0.09 + worldState.smoothMouseY * 0.35 + extraSpinX;
+        sculptMesh.rotation.z = extraSpinZ;
+
+        silk1.rotation.z = -0.22 + Math.sin(t * 0.25) * 0.08 + s * 0.45 + chaosVal * 0.35;
+        silk2.rotation.z = 0.26 - Math.cos(t * 0.22) * 0.08 - s * 0.45 - chaosVal * 0.35;
+        bokeh.rotation.y = t * 0.05 + s * 1.2 + worldState.smoothMouseX * 0.18 + extraSpinY * 0.12;
+
+        camera.position.x += (targetCamX - camera.position.x) * 0.10 + camShakeX;
+        camera.position.y += (targetCamY - camera.position.y) * 0.10 + camShakeY;
+        camera.position.z += (targetCamZ - camera.position.z) * 0.10;
+        camera.lookAt(0, 0, targetLookZ);
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE UI WIRING
+    // =========================================================================
+    function renderProjectIndex() {
+      const container = document.getElementById('project-index');
+      if (!container) return;
+      container.innerHTML = PROJECTS.map((p) => {
+        const active = p.id === worldState.activeProjectId;
+        return `
+          <button type="button" data-proj-id="${p.id}" class="project-row w-full text-left py-6 pr-4 flex items-baseline justify-between gap-4 ${active ? 'is-active' : ''}">
+            <div class="space-y-1 min-w-0">
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase" style="color: ${active ? 'var(--accent-a)' : 'var(--ink-muted)'};">${p.num} · ${p.meta}</div>
+              <div class="font-serif text-2xl sm:text-3xl text-white truncate">${p.title}</div>
+              <div class="font-serif italic text-sm text-slate-400 truncate">${p.subtitle}</div>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 transition" style="color: ${active ? 'var(--accent-a)' : 'var(--ink-muted)'};"></i>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-proj-id]').forEach((btn) => {
+        btn.addEventListener('click', () => selectProject(btn.dataset.projId, true));
+        btn.addEventListener('mouseenter', () => selectProject(btn.dataset.projId, false));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectProject(id, triggerPulse) {
+      const p = PROJECTS.find((item) => item.id === id) || PROJECTS[0];
+      worldState.activeProjectId = p.id;
+      worldState.overrideMood = p.mood;
+      if (triggerPulse) worldState.pulse = 1.0;
+
+      document.getElementById('pd-meta').textContent = p.meta;
+      document.getElementById('pd-num').textContent = `${p.num} / 07`;
+      document.getElementById('pd-title').textContent = p.title;
+      document.getElementById('pd-sub').textContent = p.subtitle;
+      document.getElementById('pd-desc').textContent = p.description;
+      document.getElementById('pd-inside').textContent = p.inside;
+      document.getElementById('pd-tags').innerHTML = p.tags
+        .map((t) => `<span class="px-3 py-1 rounded-full font-mono text-[11px] bg-white/5 border border-white/10 text-slate-200">${t}</span>`)
+        .join('');
+
+      const links = [];
+      if (p.liveUrl) links.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-luminous"><span>Live Demo ↗</span></a>`);
+      if (p.repoUrl) links.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-subtle"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>Source ↗</span></a>`);
+      document.getElementById('pd-links').innerHTML = links.length ? links.join('') : `<span class="font-mono text-[11px] text-slate-400">Hardware / Hackathon Build</span>`;
+
+      renderProjectIndex();
+    }
+
+    function setNoriTab(key) {
+      const box = document.getElementById('nori-tab-content');
+      if (box) box.innerHTML = NORI_TABS[key] || NORI_TABS.approach;
+      document.querySelectorAll('.nori-tab-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.noriTab === key);
+      });
+    }
+
+    function renderToolkit() {
+      const grid = document.getElementById('toolkit-grid');
+      if (!grid) return;
+      grid.innerHTML = TOOLKIT.map((g) => `
+        <div class="blend-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] uppercase">
+            <span style="color: var(--accent-a);">${g.num}</span>
+            <span style="color: var(--ink-muted);">${g.name}</span>
+          </div>
+          <p class="text-base leading-relaxed" style="color: var(--ink-body);">${g.items}</p>
+        </div>
+      `).join('');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyEmail() {
+      const email = 'akashgamerz6575@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Copied: ' + email)).catch(() => legacyCopy(email));
+      } else {
+        legacyCopy(email);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied: ' + text); } catch (e) { showToast(text); }
+      document.body.removeChild(ta);
+    }
+
+    function setupObservers() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      const navSections = ['work', 'about', 'experience', 'toolkit', 'connect'];
+      const navIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            document.querySelectorAll('.top-nav-link').forEach((link) => {
+              const active = link.dataset.nav === e.target.id;
+              link.style.color = active ? 'var(--accent-a)' : '';
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+      navSections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) navIo.observe(el);
+      });
+    }
+
+    function bindEvents() {
+      document.getElementById('pulse-world-btn').addEventListener('click', () => {
+        if (worldState.bigBangActive) return;
+        worldState.bigBangActive = true;
+        worldState.bigBangStart = performance.now();
+        worldState.pulse = 1.8;
+        playBigBangAudio();
+        const lbl = document.getElementById('disturb-btn-label');
+        if (lbl) lbl.textContent = 'Collision · Active';
+        const pBtn = document.getElementById('pulse-world-btn');
+        if (pBtn) pBtn.classList.add('is-running');
+        document.body.classList.add('cinema-bigbang');
+      });
+
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        worldState.soundEnabled = !worldState.soundEnabled;
+        const icon = document.getElementById('sound-icon');
+        if (icon) {
+          icon.setAttribute('data-lucide', worldState.soundEnabled ? 'volume-2' : 'volume-x');
+          if (window.lucide) lucide.createIcons();
+        }
+        showToast(worldState.soundEnabled ? 'Collision audio on' : 'Audio muted');
+      });
+      document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+      document.querySelectorAll('.nori-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setNoriTab(btn.dataset.noriTab));
+      });
+
+      const drawer = document.getElementById('mobile-nav-drawer');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        drawer.classList.remove('hidden'); drawer.classList.add('flex');
+      });
+      document.getElementById('mobile-menu-close').addEventListener('click', () => {
+        drawer.classList.add('hidden'); drawer.classList.remove('flex');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+        a.addEventListener('click', () => { drawer.classList.add('hidden'); drawer.classList.remove('flex'); });
+      });
+    }
+
+    function runEntryLoader() {
+      const slate = document.getElementById('intro-slate');
+      const hud = document.getElementById('intro-film-hud');
+      const playBtn = document.getElementById('play-intro-btn');
+      const skipSlateBtn = document.getElementById('skip-slate-btn');
+      const skipLiveBtn = document.getElementById('intro-skip-live');
+
+      function skipToPortfolio() {
+        worldState.introActive = false;
+        worldState.entered = true;
+        if (slate) slate.classList.add('is-hidden');
+        if (hud) hud.classList.remove('is-visible');
+        document.body.classList.remove('gate-locked', 'intro-playing');
+      }
+
+      function startTenSecondFilm() {
+        if (worldState.introActive || worldState.entered) return;
+        worldState.introActive = true;
+        worldState.introStart = performance.now();
+        worldState.soundEnabled = true;
+        if (slate) slate.classList.add('is-hidden');
+        if (hud) hud.classList.add('is-visible');
+        document.body.classList.remove('gate-locked');
+        document.body.classList.add('intro-playing');
+        playTenSecondIntroScore();
+      }
+
+      if (slate) {
+        slate.addEventListener('mousemove', (e) => {
+          slate.style.setProperty('--mx', `${e.clientX}px`);
+          slate.style.setProperty('--my', `${e.clientY}px`);
+        }, { passive: true });
+      }
+      if (playBtn) playBtn.addEventListener('click', startTenSecondFilm);
+      if (skipSlateBtn) skipSlateBtn.addEventListener('click', skipToPortfolio);
+      if (skipLiveBtn) skipLiveBtn.addEventListener('click', skipToPortfolio);
+
+      window.addEventListener('keydown', (e) => {
+        if (!worldState.entered && !worldState.introActive && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          startTenSecondFilm();
+        } else if (worldState.introActive && e.key === 'Escape') {
+          skipToPortfolio();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runEntryLoader();
+      setNoriTab('approach');
+      selectProject(PROJECTS[0].id, false);
+      renderToolkit();
+      bindEvents();
+      setupObservers();
+      initUnifiedWorld();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
